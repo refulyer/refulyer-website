@@ -102,6 +102,14 @@ class SiteNav extends BaseElement {
       toggle.setAttribute("aria-expanded", String(!isOpen));
     });
   }
+
+  close() {
+    const toggle = this.$(".toggle");
+    const nav = this.$("nav");
+    if (!nav || !toggle) return;
+    nav.dataset.open = "false";
+    toggle.setAttribute("aria-expanded", "false");
+  }
 }
 
 define("site-nav", SiteNav);

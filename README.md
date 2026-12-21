@@ -55,7 +55,7 @@ _includes/            head, header, footer, hero, stats, feature,
 
 assets/css/           tokens.css, base.css, layout.css (joined by main.css)
 assets/i18n/          en.json (English dictionary for i18next)
-assets/js/            main.js, i18n.js, lib/i18next.js + components/
+assets/js/            main.js, router.js, i18n.js, lib/i18next.js + components/
 assets/images/        gitignored locally (all images and icons live in Cloud Storage)
 ```
 
@@ -91,9 +91,14 @@ assets/images/        gitignored locally (all images and icons live in Cloud Sto
   so the whole site restyles from that one file.
 - **No build step for the front-end.** ES modules and `@import` do the joining;
   Jekyll only renders the HTML.
-- **PT / EN toggle.** Powered by vendored `i18next` (`assets/js/lib/i18next.js`)
-  with English translations in `assets/i18n/en.json`. Preference persists in
-  `localStorage` and can also be selected via `?lang=en` or `?lang=pt`.
+- **Client-side navigation.** `assets/js/router.js` intercepts internal links,
+  prefetches pages on hover/focus, and swaps `<main id="content">` inside
+  `document.startViewTransition` while keeping `<site-nav>`, social embeds, and
+  `<footer>` mounted.
+- **Language toggle (Brazil / US flags).** Powered by vendored `i18next`
+  (`assets/js/lib/i18next.js`) with English translations in
+  `assets/i18n/en.json`. Preference persists in `localStorage` and can also be
+  selected via `?lang=en` or `?lang=pt`.
 
 ## The news archive
 

@@ -2,6 +2,8 @@ import { define } from "./base-element.js";
 
 class PhotoGallery extends HTMLElement {
   connectedCallback() {
+    if (this._initialized) return;
+    this._initialized = true;
     this.dialog = document.createElement("dialog");
     this.dialog.className = "lightbox";
     this.dialog.innerHTML = `

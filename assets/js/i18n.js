@@ -7,6 +7,8 @@ const originalText = new WeakMap();
 const originalHtml = new WeakMap();
 const originalAttrs = new WeakMap();
 let originalTitle = "";
+let currentLang = DEFAULT_LANG;
+let i18nReady = false;
 
 function normalizeLang(value) {
   if (!value) return null;
@@ -32,18 +34,22 @@ function getInitialLang() {
   return DEFAULT_LANG;
 }
 
-function snapshotOriginals() {
-  originalTitle = document.title;
+function snapshotOriginals(root = document, nextTitle) {
+  if (typeof nextTitle === "string") {
+    originalTitle = nextTitle;
+  } else if (!originalTitle) {
+    originalTitle = document.title;
+  }
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
+  root.querySelectorAll("[data-i18n]").forEach((el) => {
     if (!originalText.has(el)) originalText.set(el, el.textContent);
   });
 
-  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+  root.querySelectorAll("[data-i18n-html]").forEach((el) => {
     if (!originalHtml.has(el)) originalHtml.set(el, el.innerHTML);
   });
 
-  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+  root.querySelectorAll("[data-i18n-attr]").forEach((el) => {
     if (originalAttrs.has(el)) return;
     const saved = {};
     for (const pair of el.dataset.i18nAttr.split(";")) {
@@ -62,7 +68,8 @@ function translateKey(key, el) {
   return i18next.t(key, opts);
 }
 
-function applyTranslations(lang) {
+function applyTranslations(lang, root = document) {
+  currentLang = lang;
   const isDefault = lang === DEFAULT_LANG;
   document.documentElement.lang = lang;
 
@@ -73,7 +80,7 @@ function applyTranslations(lang) {
     document.title = i18next.t(titleKey);
   }
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
+  root.querySelectorAll("[data-i18n]").forEach((el) => {
     if (isDefault) {
       if (originalText.has(el)) el.textContent = originalText.get(el);
       return;
@@ -84,7 +91,7 @@ function applyTranslations(lang) {
     }
   });
 
-  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+  root.querySelectorAll("[data-i18n-html]").forEach((el) => {
     if (isDefault) {
       if (originalHtml.has(el)) el.innerHTML = originalHtml.get(el);
       return;
@@ -95,7 +102,7 @@ function applyTranslations(lang) {
     }
   });
 
-  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+  root.querySelectorAll("[data-i18n-attr]").forEach((el) => {
     const saved = originalAttrs.get(el) || {};
     for (const pair of el.dataset.i18nAttr.split(";")) {
       const [rawAttr, rawKey] = pair.split(":");
@@ -118,6 +125,13 @@ function applyTranslations(lang) {
     const active = normalizeLang(btn.dataset.lang) === lang;
     btn.setAttribute("aria-pressed", String(active));
   });
+}
+
+export function refreshI18n(root = document, rawTitle) {
+  snapshotOriginals(root, rawTitle);
+  if (i18nReady) {
+    applyTranslations(currentLang, root);
+  }
 }
 
 async function setLanguage(lang) {
@@ -159,5 +173,6 @@ export async function setupI18n() {
     });
   });
 
+  i18nReady = true;
   applyTranslations(initialLang);
 }

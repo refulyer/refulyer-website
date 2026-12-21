@@ -1,8 +1,9 @@
 import "./components/index.js";
 import { setupI18n } from "./i18n.js";
+import { setupRouter } from "./router.js";
 
-function setupRevealOnScroll() {
-  const targets = document.querySelectorAll(".reveal");
+function setupRevealOnScroll(root = document) {
+  const targets = root.querySelectorAll(".reveal");
   if (!targets.length) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -28,3 +29,4 @@ function setupRevealOnScroll() {
 
 setupRevealOnScroll();
 setupI18n();
+setupRouter({ onNavigate: setupRevealOnScroll });

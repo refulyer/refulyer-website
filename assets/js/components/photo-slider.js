@@ -6,6 +6,11 @@ class PhotoSlider extends HTMLElement {
   static INTERVAL = 5000;
 
   connectedCallback() {
+    if (this._initialized) {
+      this.play();
+      return;
+    }
+    this._initialized = true;
     this.slides = [...this.querySelectorAll(".photo-slider__slide")];
     if (this.slides.length < 2) return;
 
