@@ -1,4 +1,8 @@
-import { refreshI18n } from "./i18n.js";
+---
+layout: null
+---
+{%- assign asset_v = site.time | date: '%s' %}
+import { refreshI18n } from "./i18n.js?v={{ asset_v }}";
 
 const pageCache = new Map();
 const SKIP_EXTENSIONS = /\.(pdf|jpe?g|png|webp|gif|svg|ico|zip|xml|json|txt|mp4|mp3)$/i;

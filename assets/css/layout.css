@@ -192,11 +192,6 @@
 @media (hover: none) {
   .photo-slider__nav { display: none; }
 }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 180ms;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .photo-slider__slide { transition: none; }
 }
@@ -454,6 +449,10 @@ site-nav .lang-switch__btn:focus-visible {
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 180ms;
+}
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

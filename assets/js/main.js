@@ -1,6 +1,10 @@
-import "./components/index.js";
-import { setupI18n } from "./i18n.js";
-import { setupRouter } from "./router.js";
+---
+layout: null
+---
+{%- assign asset_v = site.time | date: '%s' %}
+import "./components/index.js?v={{ asset_v }}";
+import { setupI18n } from "./i18n.js?v={{ asset_v }}";
+import { setupRouter } from "./router.js?v={{ asset_v }}";
 
 let revealObserver = null;
 

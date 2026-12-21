@@ -8,9 +8,12 @@ class RefImage extends BaseElement {
       position: relative;
       aspect-ratio: var(--ratio, 4 / 3);
       background: var(--color-bg-alt);
-      border: 1px dashed var(--color-border);
       border-radius: var(--radius-md);
       overflow: hidden;
+    }
+
+    .frame.is-missing {
+      border: 1px dashed var(--color-border);
     }
 
     img {
@@ -56,17 +59,18 @@ class RefImage extends BaseElement {
 
   template() {
     const src = this.attr("src");
+    const alt = this.attr("alt", "");
     const caption = this.attr("caption");
     const ratio = this.attr("ratio", "4/3");
 
     return `
       <figure style="--ratio: ${ratio};">
-        <div class="frame">
-          <p class="notice">
-            <strong>Espaço reservado para foto</strong>
-            <span>Coloque o arquivo em</span>
-            <code>${src}</code>
-          </p>
+        <div class="frame${src ? "" : " is-missing"}">
+          ${
+            src
+              ? `<img src="${src}" alt="${alt}" decoding="async">`
+              : `<p class="notice"><strong>Espaço reservado para foto</strong><span>Coloque o arquivo em</span><code>${src}</code></p>`
+          }
         </div>
         ${caption ? `<figcaption>${caption}</figcaption>` : ""}
       </figure>
@@ -74,19 +78,20 @@ class RefImage extends BaseElement {
   }
 
   afterRender() {
+    const img = this.$("img");
+    if (!img) return;
     const src = this.attr("src");
-    if (!src) return;
-
-    const image = new Image();
-    image.src = src;
-
-    image.addEventListener("load", () => {
-      image.alt = this.attr("alt", "");
-      image.loading = "lazy";
-      image.decoding = "async";
-      this.$(".notice")?.remove();
-      this.$(".frame").style.border = "none";
-      this.$(".frame").append(image);
+    img.addEventListener("error", () => {
+      const frame = this.$(".frame");
+      if (!frame) return;
+      frame.classList.add("is-missing");
+      frame.innerHTML = `
+        <p class="notice">
+          <strong>Espaço reservado para foto</strong>
+          <span>Coloque o arquivo em</span>
+          <code>${src}</code>
+        </p>
+      `;
     });
   }
 }
