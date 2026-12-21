@@ -1,15 +1,22 @@
+# Publica o site no GitHub Pages a cada push na branch main.
+# São dois passos: "build" gera o HTML com o Jekyll e "deploy" coloca no ar.
+# Acompanhe na aba Actions do repositório.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: ["main"]
+  # Permite publicar também pelo botão "Run workflow", na aba Actions.
   workflow_dispatch:
 
+# Só as permissões necessárias: ler o código e publicar no Pages.
+# O id-token prova ao Pages que o pedido veio deste workflow.
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Uma publicação por vez: um push novo cancela a que estiver em andamento.
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -22,6 +29,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
+          # Instala as gems do Gemfile.lock e guarda em cache para a próxima vez.
           bundler-cache: true
       - uses: actions/configure-pages@v5
         id: pages

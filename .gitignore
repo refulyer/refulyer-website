@@ -5,9 +5,11 @@ _site/
 vendor/
 .envrc
 .envrc.local
+_config.dev.yml
 .DS_Store
 
-# Media and attachments are served from Cloud Storage, not git (see README).
+# Fotos e outros arquivos pesados ficam no Cloud Storage, não no git.
+# Veja docs/manutencao.md.
 assets/images/*.jpg
 assets/images/*.jpeg
 assets/images/*.png

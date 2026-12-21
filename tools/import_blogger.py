@@ -1,4 +1,12 @@
-"""Import the Refulyer Blogger export into Jekyll posts and web-sized photos."""
+"""Importa os posts do antigo blog (Blogger) para o Jekyll.
+
+Lê o arquivo exportado pelo Google Takeout, cria um .md por post em _posts/ e
+salva as fotos reduzidas em assets/images/blog/. Depois, as fotos precisam ser
+enviadas ao Cloud Storage (veja docs/manutencao.md).
+
+Já foi usado para montar o arquivo do blog; no dia a dia você não precisa dele.
+Atenção: rodar de novo sobrescreve os posts, inclusive edições feitas à mão.
+"""
 
 import argparse
 import hashlib
@@ -16,17 +24,22 @@ import requests
 from PIL import Image, ImageOps
 from markdownify import markdownify
 
+# O export é um XML no formato Atom. Toda busca de tag precisa deste namespace.
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 
-# Site pages, plus "Projetos" (2018-06-30), removed at the institution's request.
+# Entradas que não devem virar post, quase todas páginas do site antigo.
 SKIP_TITLES = {"contato", "doação", "doacao", "obrigado pela doação", "sobre nós", "sobre nos", "projetos"}
 
+# Tamanho máximo (em pixels) e qualidade das fotos. Mudou? Apague
+# assets/images/blog/ antes de rodar: fotos que já existem não são refeitas.
+# Para aumentar o tamanho, apague também ~/.cache/refulyer-import.
 MAX_EDGE = 1000
 JPEG_QUALITY = 72
 WORKERS = 8
 
 
 def slugify(value):
+    # NFKD separa a letra do acento ("ã" vira "a" + "~"); o ASCII descarta o acento.
     value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
     value = re.sub(r"[^\w\s-]", "", value).strip().lower()
     value = re.sub(r"[\s_-]+", "-", value)
@@ -63,6 +76,8 @@ def collect_entries(feeds):
     return entries
 
 
+# Os dois blogs antigos repetiam posts. Mesmo título em até 30 dias conta como
+# repetido, e fica a versão com mais texto.
 CROSSPOST_WINDOW_DAYS = 30
 
 
@@ -94,6 +109,7 @@ def image_sources(content):
     for anchor, image in re.findall(
         r'(?:<a[^>]+href="([^"]+)"[^>]*>)?\s*<img[^>]+src="([^"]+)"', content
     ):
+        # O link em volta da miniatura costuma levar à foto maior.
         url = anchor if anchor and re.search(r"\.(jpe?g|png)(\?|$)", anchor, re.I) else image
         sources.append(url)
     seen = {}
@@ -122,10 +138,14 @@ def summarize(markdown_body, fallback):
 
 def photo_filename(source_name):
     stem = slugify(Path(source_name).stem)[:60]
+    # O código do nome original evita que dois nomes parecidos virem o mesmo
+    # arquivo. O MD5 aqui é só um resumo curto, não serve para segurança.
     digest = hashlib.md5(source_name.encode()).hexdigest()[:6]
     return f"{stem}-{digest}.jpg"
 
 
+# No Blogger, o tamanho faz parte do endereço (/s320/). Trocar esse trecho pede
+# uma versão maior da mesma foto.
 def upscale_url(url):
     return re.sub(r"/(s\d+|w\d+-h\d+)/", f"/s{MAX_EDGE * 2}/", url)
 
@@ -148,6 +168,7 @@ def optimize(source, destination):
     if destination.exists():
         return True
     try:
+        # O celular grava a rotação à parte (EXIF). Aqui ela é aplicada na foto.
         image = ImageOps.exif_transpose(Image.open(source)).convert("RGB")
     except OSError as error:
         print(f"  ! bad image: {source} ({error})", file=sys.stderr)
@@ -225,6 +246,7 @@ def main():
             return bool(cached) and optimize(cached, destination)
 
         if jobs:
+            # Baixar é quase só esperar a internet, então fazemos 8 por vez.
             with ThreadPoolExecutor(max_workers=WORKERS) as pool:
                 results = list(pool.map(process, jobs))
             gallery = [path for path, ok in zip(gallery, results) if ok]

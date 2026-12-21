@@ -8,6 +8,7 @@ i18n_title: titles.support
 lead: >-
   O Refulyer se mantém com doações, parcerias e trabalho voluntário. Não há
   verba fixa: cada turma que abre depende de gente que decidiu contribuir.
+# Esta página já é o convite para ajudar, então não repete a chamada final.
 cta: false
 ---
 

@@ -1,5 +1,7 @@
-{%- assign projects = site.data.projects %}
-{%- if include.limit %}{% assign projects = projects | slice: 0, include.limit %}{% endif %}
+{%- comment -%}
+  Cartões das atividades, um para cada item de _data/projects.yml.
+  Se o item tiver summary, audience ou schedule, o cartão mostra também.
+{%- endcomment -%}
 <section class="section{% if include.variant == 'alt' %} section--alt{% endif %}">
   <div class="container">
     {%- if include.title %}
@@ -11,7 +13,7 @@
     {%- endif %}
 
     <div class="grid grid--projects stack-top reveal">
-      {%- for project in projects %}
+      {%- for project in site.data.projects %}
       <article class="project-card">
         {%- if project.image %}
         <ref-image src="{{ project.image | replace_first: '/assets/', '/' | prepend: site.attachments_url }}" alt="Atividade do projeto {{ project.title }}" ratio="16/10"></ref-image>

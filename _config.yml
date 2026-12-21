@@ -1,6 +1,12 @@
+# Configurações do site. Nos templates, cada chave daqui vira "site.chave":
+# {{ site.title }}, {{ site.organization.phone }} e assim por diante.
+# Mudou este arquivo? Pare o servidor (Ctrl+C) e rode de novo. É o único
+# arquivo que o Jekyll não recarrega sozinho.
 title: Núcleo Social e Cultural Refulyer
 short_name: Refulyer
 tagline: Cultura, educação e formação profissional gratuitas em Guapimirim (RJ).
+# ">-" junta as linhas de baixo em um texto só. Dentro desse texto, "#" não é
+# comentário: apareceria no site.
 description: >-
   ONG em atividade em Guapimirim desde setembro de 2002, atendendo mais de 900
   famílias de vários bairros com cursos e atividades gratuitas.
@@ -10,15 +16,20 @@ about: >-
   setembro de 2002 e que hoje atende a mais de 900 famílias de vários bairros de
   Guapimirim com cursos e atividades gratuitas.
 lang: pt-BR
+# url é o domínio. baseurl só tem valor quando o site mora em uma subpasta,
+# como usuario.github.io/projeto. Os filtros relative_url e absolute_url usam os dois.
 url: "https://refulyer.com.br"
 baseurl: ""
-# All site images, icons, and blog photos live in Cloud Storage, not in git.
+# Imagens, ícones e fotos do blog ficam no Google Cloud Storage, fora do git,
+# porque são muitos arquivos pesados.
 attachments_url: "https://storage.googleapis.com/refulyer-website-attachments"
 blog_photos_url: "https://storage.googleapis.com/refulyer-website-attachments/images/blog/"
+# Formato do endereço dos posts: /blog/2012/capoeira/
 permalink: /blog/:year/:title/
 
 founded: 2002
 
+# Dados da associação. O rodapé, o contato e as doações leem daqui.
 organization:
   legal_name: Núcleo Social e Cultural Refulyer
   cnpj: 11.369.050/0001-67
@@ -29,9 +40,11 @@ organization:
   city: Guapimirim
   state: RJ
   phone: (21) 99718-5197
+# O mesmo telefone no formato internacional, usado nos links tel: e wa.me.
   phone_e164: "+5521997185197"
   email: refulyerong@gmail.com
   bank: Cora
+# As aspas fazem o YAML tratar como texto. Sem elas, 0001 viraria o número 1.
   bank_branch: "0001"
   bank_account: 5139289-5
   hours: Segunda a sexta, das 9h às 17h
@@ -39,6 +52,7 @@ organization:
   facebook: https://www.facebook.com/refulyer/
 
 
+# O Jekyll escreve os meses em inglês. Esta lista é usada em _includes/date.html.
 months:
   - janeiro
   - fevereiro
@@ -53,21 +67,31 @@ months:
   - novembro
   - dezembro
 
+# seo-tag cria as meta tags para buscadores e redes sociais. sitemap cria o sitemap.xml.
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-sass:
-  style: compressed
+# Sem um fuso fixo, a data de alguns posts muda conforme o computador que gera o site.
+timezone: Etc/UTC
 
+# O que não deve ir para o site publicado. Sem isso, o Jekyll copia o arquivo.
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - CONTRIBUTING.md
+  - LICENSE
+  - _config.dev.yml
+  - docs
+  - serve.js
+  - tools
   - vendor
   - .envrc
   - .envrc.example
 
+# Valores padrão do front matter (o bloco entre "---" no topo dos arquivos).
+# Assim nenhuma página precisa repetir "layout: page". Vale o mais específico.
 defaults:
   - scope:
       path: ""
@@ -78,4 +102,6 @@ defaults:
       type: posts
     values:
       layout: post
+      # Pede aos buscadores para não listar os posts antigos (veja head.html).
       noindex: true
+      sitemap: false

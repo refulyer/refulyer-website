@@ -1,8 +1,22 @@
+// Troca o idioma do site entre português e inglês, sem recarregar a página.
+// (i18n = "internationalization": i, 18 letras, n.)
+//
+// O português já vem no HTML. O inglês vem de assets/i18n/en.json. A ligação
+// entre os dois é feita por atributos no HTML:
+//   data-i18n="nav.home"                      troca o texto
+//   data-i18n-html="faq.a1"                   troca o HTML interno
+//   data-i18n-attr="menu-label:nav.menu"      troca um atributo
+//   data-i18n-count="3"                       número para singular ou plural
+//
+// Uma chave que não existe no en.json continua em português.
 import i18next from "./lib/i18next.js";
 
 const STORAGE_KEY = "refulyer_lang";
 const DEFAULT_LANG = "pt-BR";
 
+// Guardam o texto em português antes da tradução, para podermos voltar.
+// WeakMap é um mapa que não segura seus itens na memória: quando o elemento
+// sai da página, o registro dele pode ser descartado.
 const originalText = new WeakMap();
 const originalHtml = new WeakMap();
 const originalAttrs = new WeakMap();
@@ -18,13 +32,29 @@ function normalizeLang(value) {
   return null;
 }
 
+// O localStorage pode estar bloqueado (navegação privada, por exemplo).
+// Nesse caso o site funciona igual, só não lembra a escolha.
+function saveLang(lang) {
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {}
+}
+
+// "menu-label:nav.menu;nav-label:nav.aria_label" vira uma lista de pares
+// { attr, key }.
+function parseAttrPairs(el) {
+  return el.dataset.i18nAttr.split(";").map((pair) => {
+    const [attr, key] = pair.split(":");
+    return { attr: attr.trim(), key: key.trim() };
+  });
+}
+
+// Ordem de prioridade: ?lang= no endereço, última escolha salva, português.
 function getInitialLang() {
   const params = new URLSearchParams(window.location.search);
   const fromQuery = normalizeLang(params.get("lang"));
   if (fromQuery) {
-    try {
-      localStorage.setItem(STORAGE_KEY, fromQuery);
-    } catch {}
+    saveLang(fromQuery);
     return fromQuery;
   }
   try {
@@ -52,20 +82,21 @@ function snapshotOriginals(root = document, nextTitle) {
   root.querySelectorAll("[data-i18n-attr]").forEach((el) => {
     if (originalAttrs.has(el)) return;
     const saved = {};
-    for (const pair of el.dataset.i18nAttr.split(";")) {
-      const [attr] = pair.split(":");
-      if (attr) saved[attr.trim()] = el.getAttribute(attr.trim());
+    for (const { attr } of parseAttrPairs(el)) {
+      saved[attr] = el.getAttribute(attr);
     }
     originalAttrs.set(el, saved);
   });
 }
 
+// O "count" escolhe entre photos_count_one e photos_count_other no en.json.
+// Devolve null quando não há tradução.
 function translateKey(key, el) {
-  const opts = {};
-  if (el?.dataset.i18nCount !== undefined) {
-    opts.count = Number(el.dataset.i18nCount);
+  const options = {};
+  if (el.dataset.i18nCount !== undefined) {
+    options.count = Number(el.dataset.i18nCount);
   }
-  return i18next.t(key, opts);
+  return i18next.exists(key, options) ? i18next.t(key, options) : null;
 }
 
 function applyTranslations(lang, root = document) {
@@ -85,10 +116,8 @@ function applyTranslations(lang, root = document) {
       if (originalText.has(el)) el.textContent = originalText.get(el);
       return;
     }
-    const key = el.dataset.i18n;
-    if (i18next.exists(key)) {
-      el.textContent = translateKey(key, el);
-    }
+    const translation = translateKey(el.dataset.i18n, el);
+    if (translation !== null) el.textContent = translation;
   });
 
   root.querySelectorAll("[data-i18n-html]").forEach((el) => {
@@ -96,27 +125,22 @@ function applyTranslations(lang, root = document) {
       if (originalHtml.has(el)) el.innerHTML = originalHtml.get(el);
       return;
     }
-    const key = el.dataset.i18nHtml;
-    if (i18next.exists(key)) {
-      el.innerHTML = translateKey(key, el);
-    }
+    const translation = translateKey(el.dataset.i18nHtml, el);
+    if (translation !== null) el.innerHTML = translation;
   });
 
   root.querySelectorAll("[data-i18n-attr]").forEach((el) => {
     const saved = originalAttrs.get(el) || {};
-    for (const pair of el.dataset.i18nAttr.split(";")) {
-      const [rawAttr, rawKey] = pair.split(":");
-      const attr = rawAttr?.trim();
-      const key = rawKey?.trim();
-      if (!attr || !key) continue;
+    for (const { attr, key } of parseAttrPairs(el)) {
       if (isDefault) {
         if (saved[attr] === null || saved[attr] === undefined) {
           el.removeAttribute(attr);
         } else {
           el.setAttribute(attr, saved[attr]);
         }
-      } else if (i18next.exists(key)) {
-        el.setAttribute(attr, translateKey(key, el));
+      } else {
+        const translation = translateKey(key, el);
+        if (translation !== null) el.setAttribute(attr, translation);
       }
     }
   });
@@ -127,6 +151,8 @@ function applyTranslations(lang, root = document) {
   });
 }
 
+// Chamado pelo router.js depois de trocar o conteúdo: os elementos são novos e
+// ainda não foram guardados nem traduzidos.
 export function refreshI18n(root = document, rawTitle) {
   snapshotOriginals(root, rawTitle);
   if (i18nReady) {
@@ -136,9 +162,7 @@ export function refreshI18n(root = document, rawTitle) {
 
 async function setLanguage(lang) {
   const next = normalizeLang(lang) || DEFAULT_LANG;
-  try {
-    localStorage.setItem(STORAGE_KEY, next);
-  } catch {}
+  saveLang(next);
   await i18next.changeLanguage(next);
   applyTranslations(next);
 }
@@ -148,6 +172,8 @@ export async function setupI18n() {
 
   let enBundle = {};
   try {
+    // import.meta.url é o endereço deste arquivo. O caminho parte dele, e não
+    // da página aberta.
     const url = new URL("../i18n/en.json", import.meta.url);
     const response = await fetch(url);
     if (response.ok) enBundle = await response.json();
@@ -160,6 +186,8 @@ export async function setupI18n() {
   await i18next.init({
     lng: initialLang,
     fallbackLng: DEFAULT_LANG,
+    // O i18next trocaria caracteres como "&" por códigos HTML. Não precisamos:
+    // as traduções são escritas por nós, não por visitantes.
     interpolation: { escapeValue: false },
     resources: {
       en: { translation: enBundle },

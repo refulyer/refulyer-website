@@ -7,6 +7,8 @@ i18n_prefix: about
 i18n_title: titles.about
 i18n_cta_title: about.cta_title
 i18n_cta_text: about.cta_text
+# Mesmo texto de "about" em _config.yml. O front matter não lê variáveis, então
+# mude nos dois lugares.
 lead: >-
   O Núcleo Social e Cultural Refulyer é uma ONG em atividade em Guapimirim desde
   setembro de 2002 e que hoje atende a mais de 900 famílias de vários bairros de
@@ -17,6 +19,9 @@ cta_text: >-
   sempre vaga para quem quer somar.
 ---
 
+{%- comment -%}
+  O HTML não tem recuo de propósito: no Markdown, quatro espaços viram bloco de código.
+{%- endcomment %}
 <section class="section section--compact">
 <div class="container grid reveal">
 

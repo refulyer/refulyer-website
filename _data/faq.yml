@@ -1,3 +1,6 @@
+# Perguntas frequentes, separadas por grupo. "projects" aparece em /projetos/.
+# i18n_q e i18n_a são as chaves em assets/i18n/en.json. Mudou o texto aqui?
+# Mude a tradução lá também.
 projects:
   - question: Os cursos são realmente gratuitos?
     i18n_q: faq.q1

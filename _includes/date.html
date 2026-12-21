@@ -1,2 +1,6 @@
+{%- comment -%}
+  Escreve a data em português: 12 de maio de 2012.
+  As listas começam em 0 e os meses em 1. Por isso o "minus: 1".
+{%- endcomment -%}
 {%- assign month_index = include.date | date: "%-m" | minus: 1 -%}
 {{ include.date | date: "%-d" }} de {{ site.months[month_index] }} de {{ include.date | date: "%Y" }}

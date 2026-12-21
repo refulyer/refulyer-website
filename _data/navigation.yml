@@ -1,3 +1,5 @@
+# Menu do topo e do rodapé, na ordem em que aparece.
+# url precisa ser igual ao permalink da página, com as duas barras.
 - label: Início
   url: /
   i18n: nav.home

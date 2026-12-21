@@ -13,6 +13,9 @@ lead: >-
 
 {% include projects.html %}
 
+{%- comment -%}
+  Lista em Markdown. O feature.html converte para HTML com markdownify.
+{%- endcomment %}
 {% capture enrolment_text %}
 1. Passe na sede de segunda a sexta, das 9h às 17h.
 2. Leve documento de identidade e comprovante de residência.

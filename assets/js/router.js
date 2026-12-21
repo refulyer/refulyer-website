@@ -2,8 +2,22 @@
 layout: null
 ---
 {%- assign asset_v = site.time | date: '%s' %}
+// Navegação sem recarregar a página inteira.
+//
+// Normalmente, cada clique em um link baixa e monta tudo de novo. Aqui, nós:
+//   1. interceptamos o clique em links do próprio site;
+//   2. baixamos o HTML da página nova com fetch();
+//   3. trocamos só o <main>, mantendo cabeçalho e rodapé;
+//   4. atualizamos o endereço com a History API.
+//
+// Se algo falhar, o navegador abre o link do jeito normal.
+//
+// Importe o i18n.js sempre com o mesmo "?v=" usado no main.js. Com endereços
+// diferentes, o navegador criaria duas cópias, cada uma com seu idioma.
 import { refreshI18n } from "./i18n.js?v={{ asset_v }}";
 
+// Páginas já baixadas. Guardamos a Promise, e não o texto: se o mouse passar
+// pelo link e o clique vier logo depois, os dois usam o mesmo download.
 const pageCache = new Map();
 const SKIP_EXTENSIONS = /\.(pdf|jpe?g|png|webp|gif|svg|ico|zip|xml|json|txt|mp4|mp3)$/i;
 
@@ -12,6 +26,8 @@ function normalizePath(pathname) {
   return pathname.endsWith("/") ? pathname : `${pathname}/`;
 }
 
+// Devolve o endereço se o link for de uma página deste site, ou null se o
+// navegador deve cuidar dele (outro site, arquivo, nova aba, foto da galeria).
 function getInternalUrl(anchor) {
   if (!anchor || anchor.tagName !== "A") return null;
   if (anchor.target && anchor.target !== "_self") return null;
@@ -69,6 +85,13 @@ function updateNavCurrent(pathname) {
   });
 }
 
+function findHashTarget(url) {
+  return url.hash ? document.getElementById(url.hash.slice(1)) : null;
+}
+
+// O <head> não é trocado, então copiamos o que muda de uma página para outra.
+// O "robots", por exemplo, só existe nas páginas que pedem para não aparecer
+// nos buscadores.
 function syncHeadMeta(nextDoc) {
   const canonical = nextDoc.querySelector('link[rel="canonical"]');
   const curCanonical = document.querySelector('link[rel="canonical"]');
@@ -94,20 +117,21 @@ function syncHeadMeta(nextDoc) {
 }
 
 export function setupRouter({ onNavigate } = {}) {
-  let navSeq = 0;
+  // Número da navegação mais recente. Se a pessoa clicar em outro link durante
+  // um download, o número muda e o resultado antigo é ignorado.
+  let latestNavigation = 0;
   let currentUrl = new URL(window.location.href);
 
   async function navigate(url, { push = true } = {}) {
-    const seq = ++navSeq;
+    const thisNavigation = ++latestNavigation;
 
-    // Same path + search: just handle hash scroll without fetching
+    // Mesma página: só rola até o ponto certo, sem baixar nada.
     if (
       normalizePath(url.pathname) === normalizePath(currentUrl.pathname) &&
       url.search === currentUrl.search
     ) {
       if (url.hash) {
-        const el = document.getElementById(url.hash.slice(1));
-        if (el) el.scrollIntoView();
+        findHashTarget(url)?.scrollIntoView();
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -122,16 +146,17 @@ export function setupRouter({ onNavigate } = {}) {
     try {
       html = await fetchPageHtml(url);
     } catch {
-      window.location.assign(url.href);
+      if (thisNavigation === latestNavigation) window.location.assign(url.href);
       return;
     }
-    if (seq !== navSeq) return;
+    if (thisNavigation !== latestNavigation) return;
 
+    // Transforma o texto HTML em um documento separado, fora da tela.
     const parser = new DOMParser();
     const nextDoc = parser.parseFromString(html, "text/html");
     const nextMain = nextDoc.querySelector("main#content");
-    const curMain = document.querySelector("main#content");
-    if (!nextMain || !curMain) {
+    const currentMain = document.querySelector("main#content");
+    if (!nextMain || !currentMain) {
       window.location.assign(url.href);
       return;
     }
@@ -144,7 +169,7 @@ export function setupRouter({ onNavigate } = {}) {
       for (const child of [...nextMain.childNodes]) {
         fragment.append(document.importNode(child, true));
       }
-      curMain.replaceChildren(fragment);
+      currentMain.replaceChildren(fragment);
 
       document.title = nextTitle;
       if (nextI18nTitle) {
@@ -161,33 +186,36 @@ export function setupRouter({ onNavigate } = {}) {
         siteNav.close();
       }
 
-      refreshI18n(curMain, nextTitle);
+      // Traduz antes de mostrar, para o texto não piscar em português.
+      refreshI18n(currentMain, nextTitle);
 
+      // pushState muda o endereço sem recarregar. No botão Voltar (push: false)
+      // o navegador já mudou o endereço, então não repetimos.
       if (push) {
         history.pushState({ url: url.href }, "", url.href);
       }
       currentUrl = url;
 
-      if (url.hash) {
-        const target = document.getElementById(url.hash.slice(1));
-        if (target) {
-          target.scrollIntoView();
-        } else {
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }
-      } else if (push) {
+      const hashTarget = findHashTarget(url);
+      if (hashTarget) {
+        hashTarget.scrollIntoView();
+      } else if (push || url.hash) {
         window.scrollTo({ top: 0, behavior: "instant" });
       }
 
-      if (onNavigate) onNavigate(curMain);
+      if (onNavigate) onNavigate(currentMain);
     };
 
+    // Em um carregamento normal, o leitor de tela anuncia a página nova.
+    // Aqui precisamos levar o foco até o conteúdo.
     const routeFocus = () => {
-      const target = (url.hash && document.getElementById(url.hash.slice(1))) || curMain;
-      target?.focus({ preventScroll: true });
+      const target = findHashTarget(url) || currentMain;
+      target.focus({ preventScroll: true });
     };
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // View Transitions: o navegador anima da tela antiga para a nova. Onde não
+    // há suporte, a troca acontece sem animação.
     if (document.startViewTransition && !reduceMotion) {
       const transition = document.startViewTransition(updateDOM);
       transition.finished.finally(routeFocus);
@@ -197,7 +225,7 @@ export function setupRouter({ onNavigate } = {}) {
     }
   }
 
-  // Prefetch internal links on hover/focus so navigation feels instant.
+  // Baixa a página quando o mouse ou o foco chega no link, antes do clique.
   const prefetch = (event) => {
     const anchor = event.target instanceof Element ? event.target.closest("a") : null;
     const url = getInternalUrl(anchor);
@@ -206,11 +234,15 @@ export function setupRouter({ onNavigate } = {}) {
     fetchPageHtml(url).catch(() => {});
   };
 
+  // O "true" é necessário porque pointerenter não sobe até o document. Com ele,
+  // recebemos o evento na descida (fase de captura).
   document.addEventListener("pointerenter", prefetch, true);
   document.addEventListener("focusin", prefetch, true);
 
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0) return;
+    // Respeita Ctrl, Cmd, Shift e Alt + clique: a pessoa quer abrir em nova aba,
+    // nova janela ou baixar.
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     const anchor = event.target instanceof Element ? event.target.closest("a") : null;
@@ -221,6 +253,7 @@ export function setupRouter({ onNavigate } = {}) {
     navigate(url, { push: true });
   });
 
+  // popstate: a pessoa usou os botões Voltar ou Avançar.
   window.addEventListener("popstate", () => {
     navigate(new URL(window.location.href), { push: false });
   });

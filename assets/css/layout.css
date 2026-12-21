@@ -1,3 +1,12 @@
+/* Os blocos do site. Os nomes seguem o padrão BEM:
+     .card            bloco
+     .cta__inner      parte de um bloco (dois "_")
+     .button--light   variação de um bloco (dois "-")
+   Ordem: estrutura, botões, cartões, textos, topo, números, chamada, rodapé,
+   animação de entrada, componentes, menu, redes sociais, blog, projetos, mapa
+   e galeria. */
+
+/* A menor entre duas larguras: a tela menos as margens, ou 1120px. */
 .container {
   width: min(100% - 2 * var(--space-5), var(--content-width));
   margin-inline: auto;
@@ -22,16 +31,20 @@
   font-size: var(--text-md);
 }
 
+/* Grade que se ajusta sozinha, sem @media: cabem quantas colunas de pelo menos
+   260px a tela permitir. O min(100%, 260px) evita estouro em telas estreitas. */
 .grid {
   display: grid;
   gap: var(--space-5);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
-.grid--cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+/* auto-fill mantém as colunas vazias. O auto-fit, usado acima, estica os itens para
+   preencher a linha, e aqui um post sozinho não deve ficar gigante. */
+.grid--cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+/* São quatro atividades. Com 1, 2 ou 4 colunas, nenhuma sobra sozinha na linha. */
 .grid--projects { grid-template-columns: 1fr; }
 @media (min-width: 600px) { .grid--projects { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .grid--projects { grid-template-columns: repeat(4, 1fr); } }
-.grid--gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 
 .split {
   display: grid;
@@ -86,29 +99,9 @@
 .card h3 { margin-bottom: var(--space-3); }
 .card > :last-child { margin-bottom: 0; }
 
-.plain-list { list-style: none; padding: 0; }
-.bullet-list { padding-left: 1.1rem; }
-.bullet-list li { margin-bottom: var(--space-2); }
-
 .measure { max-width: var(--measure); }
 .muted { color: var(--color-ink-soft); }
-.centered { text-align: center; }
-.centered .section__intro { margin-inline: auto; }
-.centered .button-group { justify-content: center; }
-.flush { margin-bottom: 0; }
 .stack-top { margin-top: var(--space-6); }
-
-.data-list { margin: 0; }
-.data-list > div {
-  display: grid;
-  gap: var(--space-1);
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-}
-.data-list > div:first-child { padding-top: 0; }
-.data-list > div:last-child { border-bottom: 0; padding-bottom: 0; }
-.data-list dt { font-size: var(--text-sm); font-weight: 600; }
-.data-list dd { margin: 0; color: var(--color-ink-soft); }
 
 .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
 .contact-list strong { display: block; font-size: var(--text-sm); }
@@ -130,6 +123,8 @@
   padding-block: var(--space-7) var(--space-6);
 }
 .hero--text-only .hero__body { max-width: var(--measure); }
+/* As fotos ficam empilhadas no mesmo lugar. Só a que tem .is-active aparece, e
+   o photo-slider.js troca essa classe. */
 .photo-slider {
   position: relative;
   display: block;
@@ -137,6 +132,7 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--color-bg-alt);
+  /* O navegador cuida da rolagem vertical. O gesto para os lados é do slider. */
   touch-action: pan-y;
 }
 .photo-slider__slide {
@@ -189,6 +185,7 @@
   cursor: pointer;
 }
 .photo-slider__dots button[aria-current="true"] { background: #fff; }
+/* Telas de toque não têm hover, então as setas nunca apareceriam. */
 @media (hover: none) {
   .photo-slider__nav { display: none; }
 }
@@ -270,6 +267,8 @@
   font-size: var(--text-xs);
 }
 
+/* O main.js põe .reveal--pending só no que está abaixo da tela e troca por
+   .is-visible na rolagem. Sem JavaScript, estes blocos já aparecem prontos. */
 .reveal.reveal--pending {
   opacity: 0;
   transform: translateY(14px);
@@ -280,20 +279,22 @@
   transition: opacity 500ms ease, transform 500ms ease;
 }
 
-/* Custom elements render nothing of their own until main.js defines them.
-   These rules give each one, before upgrade, the box it will have after, so
-   the page does not jump when the scripts arrive. */
+/* Nossos componentes (site-nav, ref-image, faq-item) só ganham forma quando o
+   main.js carrega. Até lá valem as regras com :not(:defined), que reservam o
+   mesmo espaço para a página não pular. */
 site-nav {
   display: block;
   position: sticky;
   top: 0;
   z-index: 20;
+  /* Dá um nome ao cabeçalho para ele ficar parado na troca de página. */
   view-transition-name: site-header;
 }
 site-nav:not(:defined) {
   display: flex;
   align-items: center;
   gap: var(--space-5);
+  /* Centraliza o conteúdo e deixa o fundo ocupar a tela toda. */
   padding: var(--space-4) max(var(--space-5), (100% - var(--content-width)) / 2);
   background: color-mix(in srgb, var(--color-bg) 88%, transparent);
   backdrop-filter: blur(8px);
@@ -302,6 +303,7 @@ site-nav:not(:defined) {
 site-nav:not(:defined) ul {
   margin-inline-start: auto;
 }
+/* 860px também está em site-nav.js. Mude nos dois lugares. */
 @media (max-width: 860px) {
   site-nav:not(:defined) {
     justify-content: space-between;
@@ -326,10 +328,8 @@ ref-image:not(:defined)::before {
   display: block;
   aspect-ratio: var(--ratio, 4 / 3);
 }
-ref-image[ratio="1/1"] { --ratio: 1; }
-ref-image[ratio="3/4"] { --ratio: 3 / 4; }
-ref-image[ratio="5/4"] { --ratio: 5 / 4; }
-ref-image[ratio="16/9"] { --ratio: 16 / 9; }
+/* O CSS ainda não usa um atributo como proporção. Usou outro ratio em um
+   ref-image? Crie a linha dele aqui. O padrão é 4/3. */
 ref-image[ratio="16/10"] { --ratio: 16 / 10; }
 ref-image[caption]:not(:defined)::after {
   content: attr(caption);
@@ -345,6 +345,7 @@ faq-item:not(:defined) {
 }
 faq-item:not(:defined) > * { display: none; }
 faq-item:not(:defined)::before {
+  /* Mostra o texto do atributo question enquanto o JavaScript não chega. */
   content: attr(question);
   display: block;
   padding-right: calc(22px + var(--space-4));
@@ -436,16 +437,20 @@ site-nav .lang-switch__btn:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+/* Modo de alto contraste: o fundo some, então marcamos o idioma com contorno. */
 @media (forced-colors: active) {
   site-nav .lang-switch__btn[aria-pressed="true"] {
     outline: 2px solid Highlight;
   }
 }
 
+/* O router.js põe o foco aqui na troca de página. Não é um clique, então sem contorno. */
 #content:focus {
   outline: none;
 }
 
+/* Animação entre páginas (View Transitions). old é a imagem da página que sai e
+   new, a da que entra. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 180ms;
@@ -470,6 +475,7 @@ site-nav .lang-switch__btn:focus-visible {
 .social__grid {
   display: grid;
   gap: var(--space-5);
+  /* O Facebook limita o quadro a 500px de largura. */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 500px));
   justify-content: center;
 }
@@ -602,6 +608,7 @@ site-nav .lang-switch__btn:focus-visible {
 }
 .photo-gallery a:hover img { transform: scale(1.03); }
 
+/* O photo-gallery.js abre a foto em um <dialog>. ::backdrop é o fundo atrás dele. */
 .lightbox {
   border: 0;
   padding: 0;
@@ -645,9 +652,5 @@ site-nav .lang-switch__btn:focus-visible {
 .news-preview__list {
   display: grid;
   gap: var(--space-5);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-}
-
-.archive-year .grid--cards {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
 }

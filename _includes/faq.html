@@ -1,6 +1,10 @@
+{%- comment -%}
+  Lista de perguntas. "group" é a chave em _data/faq.yml. Exemplo: group="projects".
+  O filtro markdownify transforma a resposta, escrita em Markdown, em HTML.
+{%- endcomment -%}
 <div class="stack-top">
   {%- for entry in site.data.faq[include.group] %}
-  <faq-item question="{{ entry.question }}"{% if entry.i18n_q %} data-i18n-attr="question:{{ entry.i18n_q }}"{% endif %}>
+  <faq-item question="{{ entry.question | escape_once }}"{% if entry.i18n_q %} data-i18n-attr="question:{{ entry.i18n_q }}"{% endif %}>
     <div{% if entry.i18n_a %} data-i18n-html="{{ entry.i18n_a }}"{% endif %}>{{ entry.answer | markdownify }}</div>
   </faq-item>
   {%- endfor %}

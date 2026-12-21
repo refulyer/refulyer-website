@@ -1,12 +1,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+{%- comment -%}
+  noindex pede aos buscadores para não mostrar a página nos resultados.
+  Não é proteção: quem tem o link continua conseguindo abrir.
+{%- endcomment %}
 {% if page.noindex %}<meta name="robots" content="noindex, noimageindex, noarchive">{% endif %}
 
 {%- comment -%}
-  "Página - Site" for the tab and for link previews (og:/twitter:title); the
-  home is the site name alone. jekyll-seo-tag 2.9 has no separator setting, so
-  its title tags are rewritten here.
+  Título no formato "Página - Site", na aba e na prévia de links. Na página
+  inicial, só o nome do site. O jekyll-seo-tag 2.9 não deixa escolher o
+  separador. Por isso guardamos o HTML dele com "capture" e trocamos os títulos.
 {%- endcomment -%}
 {%- if page.url == "/" or page.title == nil %}
 {%- assign full_title = site.title %}
@@ -29,11 +33,18 @@
 <link rel="icon" href="{{ site.attachments_url }}/icons/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{{ site.attachments_url }}/icons/favicon.png">
 
+{%- comment -%}
+  preconnect abre a conexão antes da hora, para as fontes chegarem mais cedo.
+  Mudou os pesos das fontes? Confira também o começo de assets/css/tokens.css.
+{%- endcomment %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 {%- assign asset_v = site.time | date: '%s' %}
+{%- comment -%}
+  A ordem importa: variáveis, estilos básicos e, por último, os blocos do site.
+{%- endcomment %}
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={{ asset_v }}">

@@ -1,9 +1,12 @@
 import { define } from "./base-element.js";
 
-// Light-DOM slider: the <img> children stay in the page (crawlable, styled by
-// layout.css); this element only adds the controls and cycles `is-active`.
+// <photo-slider>: o carrossel de fotos da página inicial.
+// Não usa shadow DOM: as <img> ficam no HTML normal, visíveis para buscadores e
+// estilizadas pelo layout.css. Aqui só criamos os botões e trocamos a classe
+// "is-active" de uma foto para outra.
 class PhotoSlider extends HTMLElement {
-  static INTERVAL = 5000;
+  static AUTOPLAY_MS = 5000;
+  static MIN_SWIPE_PX = 40;
 
   connectedCallback() {
     if (this._initialized) {
@@ -15,6 +18,9 @@ class PhotoSlider extends HTMLElement {
     if (this.slides.length < 2) return;
 
     this.index = 0;
+    this.swipeStartX = null;
+    // Algumas pessoas passam mal com animações e pedem, no sistema, para
+    // reduzi-las. Nesse caso o carrossel não anda sozinho.
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     this.insertAdjacentHTML(
@@ -40,11 +46,17 @@ class PhotoSlider extends HTMLElement {
       if (event.key === "ArrowLeft") this.step(-1);
     });
 
-    this.addEventListener("pointerdown", (event) => (this.startX = event.clientX));
+    // Arrastar com o dedo: guarda onde o toque começou e compara no final.
+    // Movimentos curtos são ignorados, pois podem ser só um toque.
+    this.addEventListener("pointerdown", (event) => {
+      this.swipeStartX = event.clientX;
+    });
     this.addEventListener("pointerup", (event) => {
-      const delta = event.clientX - (this.startX ?? event.clientX);
-      if (Math.abs(delta) > 40) this.step(delta < 0 ? 1 : -1);
-      this.startX = null;
+      if (this.swipeStartX === null) return;
+      const distance = event.clientX - this.swipeStartX;
+      this.swipeStartX = null;
+      if (Math.abs(distance) <= PhotoSlider.MIN_SWIPE_PX) return;
+      this.step(distance < 0 ? 1 : -1);
     });
 
     this.addEventListener("mouseenter", () => this.stop());
@@ -56,6 +68,8 @@ class PhotoSlider extends HTMLElement {
     this.play();
   }
 
+  // Roda quando a tag sai da página. Sem parar o setInterval, ele continuaria
+  // rodando para sempre, mesmo sem ninguém ver o carrossel.
   disconnectedCallback() {
     this.stop();
   }
@@ -68,7 +82,7 @@ class PhotoSlider extends HTMLElement {
     });
     this.dots.forEach((dot, i) => dot.setAttribute("aria-current", i === index ? "true" : "false"));
 
-    // Warm the next photo so the fade never waits on the network.
+    // Já baixa a próxima foto, para a troca não esperar a internet.
     const next = this.slides[(index + 1) % this.slides.length];
     if (next.loading === "lazy") next.loading = "eager";
   }
@@ -77,10 +91,12 @@ class PhotoSlider extends HTMLElement {
     this.show((this.index + direction + this.slides.length) % this.slides.length);
   }
 
+  // Para antes de começar, senão teríamos dois timers. Também não começa
+  // enquanto o mouse ou o foco do teclado estiver no carrossel.
   play() {
-    if (this.reducedMotion) return;
     this.stop();
-    this.timer = setInterval(() => this.step(1), PhotoSlider.INTERVAL);
+    if (this.reducedMotion || this.matches(":hover, :focus-within")) return;
+    this.timer = setInterval(() => this.step(1), PhotoSlider.AUTOPLAY_MS);
   }
 
   stop() {

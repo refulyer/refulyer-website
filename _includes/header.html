@@ -1,3 +1,8 @@
+{%- comment -%}
+  Cabeçalho. site-nav é um componente nosso, em assets/js/components/site-nav.js.
+  Ele define a moldura, e o atributo "slot" diz em qual espaço cada parte entra.
+  O menu vem de _data/navigation.yml.
+{%- endcomment -%}
 <site-nav data-i18n-attr="menu-label:nav.menu;nav-label:nav.aria_label">
   <a class="brand" slot="brand" href="{{ '/' | relative_url }}">
     <img class="brand__logo" src="{{ site.attachments_url }}/images/logo.png" alt="{{ site.title }}" width="1400" height="687">

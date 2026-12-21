@@ -1,4 +1,6 @@
 ---
+# Este bloco entre "---" é o front matter: dados da página em YAML.
+# O _includes/hero.html usa estes dados para montar o topo.
 permalink: /
 heading: Cultura e educação gratuitas na nossa cidade
 label: Guapimirim/RJ · desde 2002
@@ -21,6 +23,10 @@ actions:
 
 {% include stats.html %}
 
+{%- comment -%}
+  capture guarda um trecho em uma variável. Usamos aqui porque um parâmetro de
+  include não aceita outra expressão do Liquid dentro das aspas.
+{%- endcomment %}
 {% capture about_text %}
 {{ site.about }}
 {% endcapture %}

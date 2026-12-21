@@ -1,1 +1,2 @@
+# Porta usada pelo serve.js. O Jekyll não lê esta variável.
 export PORT=6223

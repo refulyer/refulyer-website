@@ -1,10 +1,15 @@
+{%- comment -%}
+  Chamada para ação (CTA, "call to action") no fim das páginas.
+  O filtro "default" usa o próximo valor quando o anterior está vazio: primeiro o
+  front matter da página, depois o texto padrão.
+{%- endcomment -%}
 {%- assign org = site.organization %}
 {%- assign whatsapp = org.phone_e164 | remove: '+' %}
 <section class="cta">
   <div class="container cta__inner">
     <div>
-      <h2 data-i18n="{{ page.i18n_cta_title | default: 'cta.title' }}">{{ include.title | default: page.cta_title | default: 'Faça parte desta história' }}</h2>
-      <p data-i18n="{{ page.i18n_cta_text | default: 'cta.text' }}">{{ include.text | default: page.cta_text | default: 'Doações, materiais e horas de voluntariado viram vaga em oficina, merenda e transporte para quem mora perto e precisa.' }}</p>
+      <h2 data-i18n="{{ page.i18n_cta_title | default: 'cta.title' }}">{{ page.cta_title | default: 'Faça parte desta história' }}</h2>
+      <p data-i18n="{{ page.i18n_cta_text | default: 'cta.text' }}">{{ page.cta_text | default: 'Doações, materiais e horas de voluntariado viram vaga em oficina, merenda e transporte para quem mora perto e precisa.' }}</p>
     </div>
     <div class="cta__actions">
       <a class="button button--light" href="{{ '/como-ajudar/' | relative_url }}" data-i18n="cta.help_button">Quero ajudar</a>

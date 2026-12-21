@@ -1,3 +1,6 @@
+// <site-nav>: o cabeçalho do site, com logo, menu e botões de idioma.
+// Os links vêm prontos do HTML (_includes/header.html) e entram pelos <slot>.
+// Este arquivo cuida só da aparência e do botão "Menu" do celular.
 import { BaseElement, define } from "./base-element.js";
 
 class SiteNav extends BaseElement {
@@ -97,12 +100,16 @@ class SiteNav extends BaseElement {
     const nav = this.$("nav");
 
     toggle.addEventListener("click", () => {
+      // data-open controla o CSS; aria-expanded avisa os leitores de tela.
+      // Os dois precisam mudar juntos.
       const isOpen = nav.dataset.open === "true";
       nav.dataset.open = String(!isOpen);
       toggle.setAttribute("aria-expanded", String(!isOpen));
     });
   }
 
+  // Chamado pelo router.js: ao trocar de página o cabeçalho continua na tela,
+  // então precisamos fechar o menu do celular aqui.
   close() {
     const toggle = this.$(".toggle");
     const nav = this.$("nav");

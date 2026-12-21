@@ -1,9 +1,13 @@
+/* Estilos básicos: valem para as tags HTML do site inteiro, sem classe. */
+
+/* Com border-box, a largura já inclui o padding e a borda. */
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
+/* Quem pediu menos movimento no sistema não vê animações. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -40,6 +44,7 @@ blockquote { margin: 0; }
 
 a {
   color: var(--color-accent);
+  /* A cor de destaque com 35% de força. */
   text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
   text-underline-offset: 3px;
   transition: color var(--transition);
@@ -62,12 +67,14 @@ hr {
   margin: var(--space-7) 0;
 }
 
+/* Contorno para quem navega com o teclado. Não remova: sem ele a pessoa se perde. */
 :focus-visible {
   outline: 3px solid var(--color-support);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
+/* Link para pular o menu. Fica fora da tela até receber foco com a tecla Tab. */
 .skip-link {
   position: absolute;
   left: var(--space-4);
@@ -82,6 +89,7 @@ hr {
 }
 .skip-link:focus { transform: translateY(0); color: #fff; }
 
+/* Some da tela, mas o leitor de tela ainda lê. display: none esconderia dos dois. */
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;

@@ -1,8 +1,10 @@
-/* Local fonts resized to the web fonts' metrics, so text keeps its size and
-   line breaks while Fraunces and Inter load and swap in (display=swap).
-   size-adjust matches the advance width of a sample paragraph; the overrides
-   are the web font's ascent/descent divided by size-adjust. Re-measure in a
-   browser if the weights in head.html change. */
+/* Design tokens: cores, fontes, espaços e tamanhos usados no site inteiro.
+   Mude um valor aqui e ele muda em todo lugar, inclusive nos componentes.
+
+   Primeiro, as fontes reservas. Enquanto Fraunces e Inter não chegam, o
+   navegador mostra Georgia e Arial. Ajustamos as medidas das duas para o texto
+   ocupar o mesmo espaço e a página não pular na troca. Se mudar os pesos em
+   _includes/head.html, meça de novo no navegador. */
 @font-face {
   font-family: "Fraunces Fallback";
   src: local("Georgia");
@@ -21,6 +23,8 @@
   line-gap-override: 0%;
 }
 
+/* :root é o elemento <html>. Um nome com "--" é uma variável do CSS (custom
+   property), e var(--nome) lê o valor. Ela não funciona dentro de @media. */
 :root {
   --color-bg: #faf8f5;
   --color-bg-alt: #f1ece4;
@@ -36,6 +40,8 @@
   --font-heading: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
   --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  /* rem segue o tamanho de letra escolhido no navegador (em geral, 16px).
+     clamp(mínimo, ideal, máximo): o texto cresce com a tela (vw), com limites. */
   --text-xs: 0.78rem;
   --text-sm: 0.9rem;
   --text-base: 1rem;
@@ -44,6 +50,7 @@
   --text-xl: clamp(1.8rem, 1.3rem + 2vw, 2.6rem);
   --text-2xl: clamp(2.3rem, 1.5rem + 3.4vw, 4rem);
 
+  /* Escala de espaços. Use estes valores em vez de inventar um novo. */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -52,15 +59,14 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
-  --space-9: 7rem;
 
   --radius-sm: 4px;
   --radius-md: 10px;
-  --radius-lg: 18px;
   --shadow-sm: 0 1px 2px rgba(29, 27, 24, 0.06);
   --shadow-md: 0 8px 24px rgba(29, 27, 24, 0.08);
 
   --content-width: 1120px;
+  /* 68ch: cerca de 68 letras por linha, uma largura boa de ler. */
   --measure: 68ch;
   --transition: 180ms ease;
 }

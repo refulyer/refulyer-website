@@ -1,3 +1,10 @@
+{%- comment -%}
+  Bloco com título, texto e, se houver, botão e imagem. Usado em index.md,
+  projects.md e support.md. Parâmetros: title e text, mais os opcionais label,
+  variant="alt" (fundo mais escuro), button_label, button_url, image, image_alt,
+  ratio, caption e i18n_prefix.
+  Com i18n_prefix="home.about", as chaves ficam home.about_title, home.about_text...
+{%- endcomment -%}
 <section class="section{% if include.variant == 'alt' %} section--alt{% endif %}">
   <div class="container{% if include.image %} split{% endif %} reveal">
     <div>
@@ -12,9 +19,12 @@
     </div>
 
     {%- if include.image %}
+    {%- comment -%}
+      O caminho "/assets/images/x.jpg" vira o endereço da imagem no Cloud Storage.
+    {%- endcomment %}
     <ref-image
       src="{{ include.image | replace_first: '/assets/', '/' | prepend: site.attachments_url }}"
-      alt="{{ include.image_alt }}"
+      alt="{{ include.image_alt | escape_once }}"
       ratio="{{ include.ratio | default: '4/3' }}"
       {% if include.caption %}caption="{{ include.caption }}"{% endif %}></ref-image>
     {%- endif %}

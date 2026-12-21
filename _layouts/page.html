@@ -1,17 +1,14 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Layout das páginas comuns. Ele usa o default.html (veja "layout" acima), então
+  são três camadas: página, page.html e default.html.
+  No front matter da página, "cta: false" esconde a chamada final.
+{%- endcomment -%}
 {% include hero.html %}
 
-{% if page.wrap %}
-<section class="section section--compact">
-  <div class="container {% if page.narrow %}container--narrow{% endif %} prose">
-    {{ content }}
-  </div>
-</section>
-{% else %}
 {{ content }}
-{% endif %}
 
 {% unless page.cta == false %}
 {% include cta.html %}

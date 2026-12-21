@@ -1,3 +1,7 @@
+{%- comment -%}
+  Páginas do Facebook e do Instagram dentro de iframes (uma página dentro de outra).
+  uri_escape prepara o endereço para caber dentro de outro endereço.
+{%- endcomment -%}
 {%- assign org = site.organization %}
 {%- assign facebook_embed = org.facebook | uri_escape %}
 <section class="social">

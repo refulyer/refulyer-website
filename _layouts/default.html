@@ -1,3 +1,9 @@
+{%- comment -%}
+  Esqueleto de todas as páginas: head, menu, conteúdo, redes sociais e rodapé.
+  Em um layout, a variável "content" é a página já pronta que entra aqui dentro.
+  Os textos em português ficam no HTML. O atributo data-i18n guarda a chave da
+  tradução em assets/i18n/en.json, usada só quando a pessoa escolhe inglês.
+{%- endcomment -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang }}">
 <head>
@@ -9,6 +15,10 @@
 
   {% include header.html %}
 
+  {%- comment -%}
+    O router.js troca só o miolo deste main quando a pessoa navega. O tabindex="-1"
+    deixa o JavaScript pôr o foco aqui, para o leitor de tela perceber a troca.
+  {%- endcomment %}
   <main id="content" tabindex="-1">
     {{ content }}
   </main>
@@ -17,6 +27,10 @@
 
   {% include footer.html %}
 
+  {%- comment -%}
+    O "?v=" muda a cada build. Com um endereço novo, o navegador baixa o arquivo
+    de novo em vez de usar uma cópia velha do cache.
+  {%- endcomment %}
   <script type="module" src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

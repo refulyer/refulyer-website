@@ -1,8 +1,13 @@
-{%- if include.photos and include.photos.size > 0 %}
+{%- comment -%}
+  Galeria de fotos de um post. Sem JavaScript, cada foto continua sendo um link
+  comum. Com ele, photo-gallery.js abre a foto por cima da página.
+{%- endcomment -%}
+{%- if include.photos.size > 0 %}
 <photo-gallery class="photo-gallery">
   {%- for photo in include.photos %}
-  <a href="{{ photo | replace_first: '/assets/images/blog/', site.blog_photos_url }}" data-full="{{ photo | replace_first: '/assets/images/blog/', site.blog_photos_url }}">
-    <img src="{{ photo | replace_first: '/assets/images/blog/', site.blog_photos_url }}" alt="{{ include.alt }}" loading="lazy" decoding="async">
+  {%- assign photo_url = photo | replace_first: '/assets/images/blog/', site.blog_photos_url %}
+  <a href="{{ photo_url }}" data-full="{{ photo_url }}">
+    <img src="{{ photo_url }}" alt="{{ include.alt | escape_once }}" loading="lazy" decoding="async">
   </a>
   {%- endfor %}
 </photo-gallery>

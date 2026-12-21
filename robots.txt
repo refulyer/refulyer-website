@@ -1,4 +1,5 @@
 ---
+# O front matter faz o Jekyll processar o arquivo e preencher o endereço abaixo.
 layout: none
 permalink: /robots.txt
 sitemap: false

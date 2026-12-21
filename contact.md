@@ -45,6 +45,9 @@ i18n_title: titles.contact
 </div>
 
 <div class="reveal">
+  {%- comment -%}
+    url_encode troca espaços e acentos por códigos que podem ir em um endereço.
+  {%- endcomment %}
   {%- capture map_query %}{{ org.street }}, {{ org.district }}, {{ org.city }} - {{ org.state }}{% endcapture %}
   <iframe class="map"
     src="https://maps.google.com/maps?q={{ map_query | url_encode }}&z=16&output=embed"

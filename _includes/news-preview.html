@@ -1,3 +1,6 @@
+{%- comment -%}
+  Os seis posts mais recentes. O Jekyll já entrega site.posts do mais novo ao mais velho.
+{%- endcomment -%}
 {%- assign posts = site.posts | slice: 0, 6 %}
 {%- if posts.size > 0 %}
 <section class="section{% if include.variant == 'alt' %} section--alt{% endif %}">
@@ -5,12 +8,14 @@
     <div class="reveal">
       {%- if include.label %}<span class="section__label"{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_label"{% endif %}>{{ include.label }}</span>{% endif %}
       <h2{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_title"{% endif %}>{{ include.title }}</h2>
-      {%- if include.intro %}<div class="section__intro">{{ include.intro | markdownify }}</div>{% endif %}
     </div>
 
     <div class="news-preview__list stack-top reveal">
       {%- for post in posts %}
       <a class="post-card" href="{{ post.url | relative_url }}">
+        {%- comment -%}
+          alt="" vazio de propósito: a foto é decorativa e o título vem logo abaixo.
+        {%- endcomment %}
         {%- if post.gallery %}
         <img class="post-card__image" src="{{ post.gallery[0] | replace_first: '/assets/images/blog/', site.blog_photos_url }}" alt="" loading="lazy" decoding="async">
         {%- endif %}

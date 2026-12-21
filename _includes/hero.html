@@ -1,5 +1,10 @@
+{%- comment -%}
+  Topo da página ("hero"): título, frase de abertura, botões e, se houver, fotos.
+  Tudo vem do front matter da página: label, heading, lead, actions e hero_slider.
+  Aqui a chave de tradução usa ponto (home.heading). Nos outros includes, "_".
+{%- endcomment -%}
 <section class="container">
-  <div class="hero{% unless page.hero_image or page.hero_slider %} hero--text-only{% endunless %}">
+  <div class="hero{% unless page.hero_slider %} hero--text-only{% endunless %}">
     <div class="hero__body">
       {%- if page.label %}<span class="section__label"{% if page.i18n_prefix %} data-i18n="{{ page.i18n_prefix }}.label"{% endif %}>{{ page.label }}</span>{% endif %}
       <h1{% if page.i18n_prefix %} data-i18n="{{ page.i18n_prefix }}.heading"{% endif %}>{{ page.heading | default: page.title }}</h1>
@@ -15,12 +20,13 @@
 
     {%- if page.hero_slider %}
     <photo-slider class="photo-slider" tabindex="0" aria-roledescription="carrossel" aria-label="Fotos do Refulyer">
+      {%- comment -%}
+        Só a primeira foto carrega na hora. As outras usam loading="lazy".
+      {%- endcomment %}
       {%- for slide in site.data.slides %}
       <img class="photo-slider__slide{% if forloop.first %} is-active{% endif %}" src="{{ slide.image | replace_first: '/assets/', '/' | prepend: site.attachments_url }}" alt="{{ slide.alt }}" width="1200" height="960"{% unless forloop.first %} loading="lazy"{% endunless %}>
       {%- endfor %}
     </photo-slider>
-    {%- elsif page.hero_image %}
-    <ref-image src="{{ page.hero_image | replace_first: '/assets/', '/' | prepend: site.attachments_url }}" alt="{{ page.hero_image_alt }}" ratio="5/4"></ref-image>
     {%- endif %}
   </div>
 </section>

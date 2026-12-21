@@ -1,5 +1,5 @@
-# Home hero slider, in display order. Files are 5:4 crops made by
-# tools/crop_photos.sh from the originals in _photos/.
+# Fotos da página inicial, na ordem em que aparecem. São cortes na proporção
+# 5:4 feitos por tools/crop_photos.sh. O alt descreve a foto para quem não a vê.
 - image: /assets/images/slides/01-passeio-grupo.jpg
   alt: Alunos e coordenadores com a camiseta do Refulyer em um passeio
 - image: /assets/images/slides/02-capoeira-cumbes.jpg
