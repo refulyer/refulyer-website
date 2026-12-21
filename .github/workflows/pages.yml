@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
 
-# Manual only while the repository is private (GitHub Pages on Free requires a public repo).
 on:
+  push:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:

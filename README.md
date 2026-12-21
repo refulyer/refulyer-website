@@ -165,9 +165,7 @@ The expected file names are listed in
 ## Deploying
 
 `.github/workflows/pages.yml` builds the site with Jekyll and publishes it to
-GitHub Pages via manual dispatch (`workflow_dispatch`) while the repository is
-private. Once public, re-enable the `push` trigger and set Settings → Pages →
-Source to **GitHub Actions**.
+GitHub Pages on every push to `main` (and via manual `workflow_dispatch`).
 
 For the custom domain, add a `CNAME` file containing `refulyer.com.br` and point
 the DNS records at GitHub Pages.
