@@ -2,29 +2,50 @@ import "./components/index.js";
 import { setupI18n } from "./i18n.js";
 import { setupRouter } from "./router.js";
 
+let revealObserver = null;
+
 function setupRevealOnScroll(root = document) {
-  const targets = root.querySelectorAll(".reveal");
+  if (revealObserver) {
+    revealObserver.disconnect();
+    revealObserver = null;
+  }
+
+  const targets = [...root.querySelectorAll(".reveal")];
   if (!targets.length) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    targets.forEach((element) => element.classList.add("is-visible"));
     return;
   }
 
-  const observer = new IntersectionObserver(
+  // Only animate elements that start below the fold; above-the-fold content
+  // stays immediately visible so it never fades/slides twice on load or
+  // during client-side view transitions.
+  const viewportHeight = window.innerHeight;
+  const belowFold = [];
+  for (const element of targets) {
+    if (element.getBoundingClientRect().top >= viewportHeight) {
+      element.classList.add("reveal--pending");
+      belowFold.push(element);
+    }
+  }
+
+  if (!belowFold.length) return;
+
+  revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        entry.target.classList.remove("reveal--pending");
         entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        revealObserver?.unobserve(entry.target);
       });
     },
     { threshold: 0.12, rootMargin: "0px 0px -40px" }
   );
 
-  targets.forEach((element) => observer.observe(element));
+  belowFold.forEach((element) => revealObserver.observe(element));
 }
 
 setupRevealOnScroll();

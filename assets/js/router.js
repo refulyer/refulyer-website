@@ -158,7 +158,6 @@ export function setupRouter({ onNavigate } = {}) {
       }
 
       refreshI18n(curMain, nextTitle);
-      if (onNavigate) onNavigate(curMain);
 
       if (push) {
         history.pushState({ url: url.href }, "", url.href);
@@ -175,6 +174,8 @@ export function setupRouter({ onNavigate } = {}) {
       } else if (push) {
         window.scrollTo({ top: 0, behavior: "instant" });
       }
+
+      if (onNavigate) onNavigate(curMain);
     };
 
     const routeFocus = () => {

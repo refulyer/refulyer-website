@@ -192,6 +192,11 @@
 @media (hover: none) {
   .photo-slider__nav { display: none; }
 }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .photo-slider__slide { transition: none; }
 }
@@ -270,12 +275,15 @@
   font-size: var(--text-xs);
 }
 
-.reveal {
+.reveal.reveal--pending {
   opacity: 0;
   transform: translateY(14px);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
   transition: opacity 500ms ease, transform 500ms ease;
 }
-.reveal.is-visible { opacity: 1; transform: none; }
 
 /* Custom elements render nothing of their own until main.js defines them.
    These rules give each one, before upgrade, the box it will have after, so
@@ -441,6 +449,11 @@ site-nav .lang-switch__btn:focus-visible {
 
 #content:focus {
   outline: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
