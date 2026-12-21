@@ -1,0 +1,20 @@
+<site-nav data-i18n-attr="menu-label:nav.menu;nav-label:nav.aria_label">
+  <a class="brand" slot="brand" href="{{ '/' | relative_url }}">
+    <img class="brand__logo" src="{{ site.attachments_url }}/images/logo.png" alt="{{ site.title }}" width="1400" height="687">
+  </a>
+
+  <ul slot="links">
+    {%- for item in site.data.navigation %}
+    <li>
+      <a href="{{ item.url | relative_url }}"
+         {% if item.i18n %}data-i18n="{{ item.i18n }}"{% endif %}
+         {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.label }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  <div class="lang-switch" slot="actions" role="group" aria-label="Idioma / Language">
+    <button type="button" class="lang-switch__btn" data-lang="pt-BR" aria-pressed="true" lang="pt-BR">PT</button>
+    <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+</site-nav>

@@ -1,0 +1,87 @@
+---
+layout: post
+sitemap: false
+title: "Bingo de Dia dos Pais 2015 Refulyer"
+date: 2015-08-23 21:15:00 +0000
+excerpt: "Agora os papais também tem festa organizada pelo Núcleo Social e Cultural Refulyer! Confira as fotos."
+gallery:
+  - /assets/images/blog/z-78a888.jpg
+  - /assets/images/blog/20150809-145703-a22961.jpg
+  - /assets/images/blog/20150809-145805-96bc4d.jpg
+  - /assets/images/blog/20150809-145809-f83ce3.jpg
+  - /assets/images/blog/20150809-145817-ddb2f4.jpg
+  - /assets/images/blog/20150809-145819-ea2482.jpg
+  - /assets/images/blog/20150809-145917-7add61.jpg
+  - /assets/images/blog/20150809-145922-415c00.jpg
+  - /assets/images/blog/20150809-160022-2f5c36.jpg
+  - /assets/images/blog/20150809-160027-dccfbe.jpg
+  - /assets/images/blog/20150809-160603-71bfc6.jpg
+  - /assets/images/blog/20150809-160610-dd09cc.jpg
+  - /assets/images/blog/20150809-160612-7ee431.jpg
+  - /assets/images/blog/20150809-160617-d9d4dd.jpg
+  - /assets/images/blog/20150809-160626-2b54db.jpg
+  - /assets/images/blog/20150809-160631-c3c453.jpg
+  - /assets/images/blog/20150809-160636-b7e54e.jpg
+  - /assets/images/blog/20150809-160645-f402c1.jpg
+  - /assets/images/blog/20150809-160646-cb0c39.jpg
+  - /assets/images/blog/20150809-160655-bb3d50.jpg
+  - /assets/images/blog/20150809-160707-b7208d.jpg
+  - /assets/images/blog/20150809-160708-3edc32.jpg
+  - /assets/images/blog/20150809-160717-fa4dd3.jpg
+  - /assets/images/blog/20150809-160723-8bb5bb.jpg
+  - /assets/images/blog/20150809-160733-1e386c.jpg
+  - /assets/images/blog/20150809-160749-5bc959.jpg
+  - /assets/images/blog/20150809-160810-832f6e.jpg
+  - /assets/images/blog/20150809-160845-c48d41.jpg
+  - /assets/images/blog/20150809-160847-92a19f.jpg
+  - /assets/images/blog/20150809-160903-9e684f.jpg
+  - /assets/images/blog/20150809-162924-a71a19.jpg
+  - /assets/images/blog/20150809-163324-0bd4fe.jpg
+  - /assets/images/blog/20150809-163326-e8072a.jpg
+  - /assets/images/blog/20150809-164411-4a60e2.jpg
+  - /assets/images/blog/20150809-164414-544661.jpg
+  - /assets/images/blog/20150809-164417-e65234.jpg
+  - /assets/images/blog/20150809-164431-11e728.jpg
+  - /assets/images/blog/20150809-165142-c83587.jpg
+  - /assets/images/blog/20150809-165145-721e94.jpg
+  - /assets/images/blog/20150809-165747-2f69bc.jpg
+  - /assets/images/blog/20150809-165749-c4b205.jpg
+  - /assets/images/blog/20150809-172151-8d759f.jpg
+  - /assets/images/blog/20150809-172200-d6bd86.jpg
+  - /assets/images/blog/20150809-172208-452520.jpg
+  - /assets/images/blog/20150809-172248-14f7cb.jpg
+  - /assets/images/blog/20150809-172251-af13c8.jpg
+  - /assets/images/blog/20150809-172405-6509c7.jpg
+  - /assets/images/blog/20150809-172407-2410d3.jpg
+  - /assets/images/blog/20150809-172410-ad041a.jpg
+  - /assets/images/blog/20150809-172412-fed32c.jpg
+  - /assets/images/blog/20150809-172451-0fba27.jpg
+  - /assets/images/blog/20150809-172514-495f91.jpg
+  - /assets/images/blog/20150809-173157-5583f2.jpg
+  - /assets/images/blog/20150809-173208-cd236c.jpg
+  - /assets/images/blog/20150809-173211-ab39c1.jpg
+  - /assets/images/blog/20150809-173214-4180a0.jpg
+  - /assets/images/blog/20150809-173226-123606.jpg
+  - /assets/images/blog/20150809-173228-8270ae.jpg
+  - /assets/images/blog/20150809-173231-42127d.jpg
+  - /assets/images/blog/20150809-174212-af3bfb.jpg
+  - /assets/images/blog/20150809-174216-1560dd.jpg
+  - /assets/images/blog/20150809-175029-2a2de1.jpg
+  - /assets/images/blog/20150809-175032-3883a1.jpg
+  - /assets/images/blog/20150809-182514-f264fb.jpg
+  - /assets/images/blog/20150809-182517-43daec.jpg
+  - /assets/images/blog/20150809-182530-aa3b20.jpg
+  - /assets/images/blog/20150809-182532-b55deb.jpg
+  - /assets/images/blog/20150809-182609-016b9d.jpg
+  - /assets/images/blog/20150809-182613-6738d0.jpg
+  - /assets/images/blog/20150809-182631-287d9d.jpg
+  - /assets/images/blog/20150809-182633-8bf493.jpg
+  - /assets/images/blog/20150809-182642-aa8c8c.jpg
+  - /assets/images/blog/20150809-182649-a2abc5.jpg
+  - /assets/images/blog/20150809-183048-5ce264.jpg
+  - /assets/images/blog/20150809-183101-e47101.jpg
+  - /assets/images/blog/20150809-183103-6bf414.jpg
+  - /assets/images/blog/20150809-183106-57d52a.jpg
+---
+
+Agora os papais também tem festa organizada pelo Núcleo Social e Cultural Refulyer! Confira as fotos.

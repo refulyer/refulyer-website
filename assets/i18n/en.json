@@ -1,0 +1,152 @@
+{
+  "skip_link": "Skip to content",
+  "nav": {
+    "menu": "Menu",
+    "aria_label": "Primary navigation",
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "support": "How to help",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "titles": {
+    "home": "Núcleo Social e Cultural Refulyer",
+    "about": "About - Núcleo Social e Cultural Refulyer",
+    "projects": "Projects - Núcleo Social e Cultural Refulyer",
+    "support": "How to help - Núcleo Social e Cultural Refulyer",
+    "blog": "Blog - Núcleo Social e Cultural Refulyer",
+    "contact": "Contact - Núcleo Social e Cultural Refulyer",
+    "not_found": "Page not found - Núcleo Social e Cultural Refulyer"
+  },
+  "stats": {
+    "families": "families served",
+    "years": "years of history",
+    "free": "free of charge"
+  },
+  "projects_list": {
+    "capoeira": "Capoeira",
+    "muay_thai": "Muay Thai",
+    "ballet": "Ballet",
+    "drawing": "Drawing",
+    "audience_label": "Audience:",
+    "schedule_label": "Schedule:"
+  },
+  "home": {
+    "label": "Guapimirim/RJ · since 2002",
+    "heading": "Free culture and education in our city",
+    "lead": "Núcleo Social e Cultural Refulyer serves over 900 families from Parque Santa Eugênia and across Guapimirim with free capoeira, muay thai, ballet, and drawing classes.",
+    "action_projects": "See projects",
+    "action_support": "How to help",
+    "about_label": "About us",
+    "about_title": "A neighborhood association that became a school of opportunity",
+    "about_text": "<p>Núcleo Social e Cultural Refulyer is a Brazilian nonprofit active in Guapimirim since September 2002, serving over 900 families across the city with free courses and community activities.</p>",
+    "about_button": "Read our story",
+    "projects_label": "What we do",
+    "projects_title": "Ongoing projects",
+    "projects_intro": "<p>All classes are free of charge. Registration is done in person at our headquarters.</p>",
+    "projects_button": "See all projects",
+    "blog_label": "Blog",
+    "blog_title": "What has happened here",
+    "blog_button": "See full blog"
+  },
+  "about": {
+    "label": "About us",
+    "heading": "Twenty years building opportunity inside our city",
+    "lead": "Núcleo Social e Cultural Refulyer is a Brazilian nonprofit active in Guapimirim since September 2002, serving over 900 families across the city with free courses and community activities.",
+    "mission_title": "Mission",
+    "mission_body": "Promote free culture, education, and vocational training, strengthening families in Guapimirim and expanding access to rights.",
+    "vision_title": "Vision",
+    "vision_body": "Be a reference in socio-educational work in Rio de Janeiro's mountain region, with ongoing programs and open doors.",
+    "values_title": "Values",
+    "values_list": "<li>Free access with no selection barriers</li><li>Respect for community knowledge</li><li>Transparency in the use of resources</li><li>Voluntary and networked work</li>",
+    "cta_title": "Your time counts too",
+    "cta_text": "Teachers, workshop leaders, office support, and campaign volunteers: there is always room for people who want to contribute."
+  },
+  "projects_page": {
+    "label": "Projects",
+    "heading": "Everything that happens at our headquarters, for free",
+    "lead": "Classes run throughout the week, with spots opening at the start of each semester. Registration is done in person at the front office with an ID and proof of residence.",
+    "enrolment_label": "Registration",
+    "enrolment_title": "How to join a class",
+    "enrolment_text": "<ol><li>Visit our headquarters Monday to Friday, from 9 AM to 5 PM.</li><li>Bring an ID document and proof of residence.</li><li>For minors under 18, registration is completed by a parent or legal guardian.</li><li>If a class is full, the name goes onto the waiting list.</li></ol>",
+    "enrolment_button": "Talk to the office",
+    "faq_label": "Frequently asked questions",
+    "faq_title": "Common questions"
+  },
+  "faq": {
+    "q1": "Are the courses really free?",
+    "a1": "<p>Yes. No activity has tuition or registration fees. When specific materials are needed, we look for donations or partnerships.</p>",
+    "q2": "Do I need to live in Guapimirim?",
+    "a2": "<p>We prioritize Guapimirim residents, especially around our headquarters, but nobody is turned away because of their address.</p>",
+    "q3": "What is the minimum age?",
+    "a3": "<p>It depends on the activity. Confirm the age range for each class with our office in person or via WhatsApp.</p>",
+    "q4": "Do you issue certificates?",
+    "a4": "<p>It depends on the activity and module. When in doubt, confirm with the office at registration.</p>",
+    "q5": "Can I teach a workshop?",
+    "a5": "<p>Yes. Reach out to our coordination team through the contact page telling us what you do and your availability.</p>"
+  },
+  "support": {
+    "label": "How to help",
+    "heading": "Every donation becomes a class, a meal, or supplies",
+    "lead": "Refulyer runs on donations, partnerships, and volunteer work. There is no fixed public grant: every class that opens depends on people who decide to help.",
+    "financial_title": "Financial donation",
+    "financial_body": "One-time or monthly contributions fund supplies, student transportation, and maintenance of our headquarters.",
+    "financial_bank_label": "Bank:",
+    "financial_branch_label": "Branch:",
+    "financial_account_label": "Checking account:",
+    "materials_title": "Material donations",
+    "materials_list": "<li>School and arts-and-crafts supplies</li><li>Working computers and peripherals</li><li>Non-perishable food and hygiene items</li><li>Clean clothes and shoes in good condition</li>",
+    "volunteer_title": "Volunteering",
+    "volunteer_body": "Lead a workshop, help at the front desk, support campaigns, or help with communications. Even two hours a week makes a difference.",
+    "volunteer_link": "Talk to our team",
+    "partners_title": "Companies and partnerships",
+    "partners_body": "Sponsor a class, provide space, transportation, or services. We issue donation receipts and report on how every resource is used.",
+    "delivery_label": "Drop-off",
+    "delivery_title": "Get a receipt on the spot",
+    "delivery_text": "<p>Material donations can be dropped off at our headquarters, Monday to Friday, from 9 AM to 5 PM. For large volumes, let us know ahead of time and we will arrange pickup.</p><p>Rua Afonso Pena, 300, Parque Santa Eugênia, Guapimirim/RJ<br>WhatsApp: (21) 99718-5197</p>",
+    "delivery_button": "Schedule a drop-off"
+  },
+  "contact": {
+    "label": "Contact",
+    "heading": "Talk to us",
+    "where_title": "Where to find us",
+    "address_label": "Address",
+    "whatsapp_label": "WhatsApp",
+    "email_label": "Email",
+    "hours_label": "Hours",
+    "hours_value": "Monday to Friday, 9 AM to 5 PM",
+    "social_label": "Social media",
+    "open_maps": "Open in Google Maps"
+  },
+  "blog": {
+    "label": "Blog",
+    "heading": "The Refulyer archive",
+    "photos_count_one": "{{count}} photo",
+    "photos_count_other": "{{count}} photos",
+    "all_posts": "See all posts",
+    "photos_heading": "Photos"
+  },
+  "not_found": {
+    "label": "Error 404",
+    "heading": "This page does not exist (or moved)",
+    "lead": "It may be an old link or a mistyped address. Use the menu above or go back to the home page.",
+    "action_home": "Back to home",
+    "action_contact": "Contact us"
+  },
+  "social": {
+    "heading": "Follow our daily work"
+  },
+  "cta": {
+    "title": "Be part of this story",
+    "text": "Donations, supplies, and volunteer hours turn into workshop spots, meals, and transportation for people who live nearby and need support.",
+    "help_button": "I want to help",
+    "whatsapp_button": "Chat on WhatsApp"
+  },
+  "footer": {
+    "about": "Nonprofit association offering free culture, education, and vocational training in Guapimirim/RJ since 2002.",
+    "nav_heading": "Navigation",
+    "contact_heading": "Contact",
+    "social_heading": "Social"
+  }
+}

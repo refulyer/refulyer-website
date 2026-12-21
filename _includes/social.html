@@ -1,0 +1,29 @@
+{%- assign org = site.organization %}
+{%- assign facebook_embed = org.facebook | uri_escape %}
+<section class="social">
+  <div class="container section section--compact">
+    <div class="social__heading">
+      <h2 data-i18n="social.heading">Acompanhe o dia a dia</h2>
+    </div>
+
+    <div class="social__grid">
+      <div class="social__panel">
+        <iframe
+          title="Publicações do Refulyer no Facebook"
+          src="https://www.facebook.com/plugins/page.php?href={{ facebook_embed }}&tabs=timeline&width=500&height=520&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true"
+          loading="lazy"
+          scrolling="no"
+          allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+      </div>
+
+      <div class="social__panel">
+        <iframe
+          title="Publicações do Refulyer no Instagram"
+          src="{{ org.instagram }}embed"
+          loading="lazy"
+          scrolling="no"
+          allowtransparency="true"></iframe>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+/* Local fonts resized to the web fonts' metrics, so text keeps its size and
+   line breaks while Fraunces and Inter load and swap in (display=swap).
+   size-adjust matches the advance width of a sample paragraph; the overrides
+   are the web font's ascent/descent divided by size-adjust. Re-measure in a
+   browser if the weights in head.html change. */
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Georgia");
+  font-weight: 100 900;
+  size-adjust: 89.6%;
+  ascent-override: 109.4%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 106%;
+  ascent-override: 91.5%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --color-bg: #faf8f5;
+  --color-bg-alt: #f1ece4;
+  --color-surface: #ffffff;
+  --color-ink: #1d1b18;
+  --color-ink-soft: #5c5750;
+  --color-border: #e2dbd0;
+
+  --color-accent: #b4522a;
+  --color-accent-dark: #8e3f20;
+  --color-support: #2f5d50;
+
+  --font-heading: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  --text-xl: clamp(1.8rem, 1.3rem + 2vw, 2.6rem);
+  --text-2xl: clamp(2.3rem, 1.5rem + 3.4vw, 4rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(29, 27, 24, 0.06);
+  --shadow-md: 0 8px 24px rgba(29, 27, 24, 0.08);
+
+  --content-width: 1120px;
+  --measure: 68ch;
+  --transition: 180ms ease;
+}

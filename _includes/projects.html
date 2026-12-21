@@ -1,0 +1,39 @@
+{%- assign projects = site.data.projects %}
+{%- if include.limit %}{% assign projects = projects | slice: 0, include.limit %}{% endif %}
+<section class="section{% if include.variant == 'alt' %} section--alt{% endif %}">
+  <div class="container">
+    {%- if include.title %}
+    <div class="reveal">
+      {%- if include.label %}<span class="section__label"{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_label"{% endif %}>{{ include.label }}</span>{% endif %}
+      <h2{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_title"{% endif %}>{{ include.title }}</h2>
+      {%- if include.intro %}<div class="section__intro"{% if include.i18n_prefix %} data-i18n-html="{{ include.i18n_prefix }}_intro"{% endif %}>{{ include.intro | markdownify }}</div>{% endif %}
+    </div>
+    {%- endif %}
+
+    <div class="grid grid--projects stack-top reveal">
+      {%- for project in projects %}
+      <article class="project-card">
+        {%- if project.image %}
+        <ref-image src="{{ project.image | replace_first: '/assets/', '/' | prepend: site.attachments_url }}" alt="Atividade do projeto {{ project.title }}" ratio="16/10"></ref-image>
+        {%- endif %}
+        <div class="project-card__body">
+          <h3{% if project.i18n %} data-i18n="{{ project.i18n }}"{% endif %}>{{ project.title }}</h3>
+          {%- if project.summary %}<p>{{ project.summary | strip_newlines }}</p>{% endif %}
+          {%- if project.audience or project.schedule %}
+          <dl>
+            {%- if project.audience %}<div><dt data-i18n="projects_list.audience_label">Público:</dt><dd>{{ project.audience }}</dd></div>{% endif %}
+            {%- if project.schedule %}<div><dt data-i18n="projects_list.schedule_label">Horário:</dt><dd>{{ project.schedule }}</dd></div>{% endif %}
+          </dl>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+
+    {%- if include.button_label %}
+    <div class="button-group stack-top">
+      <a class="button button--secondary" href="{{ include.button_url | relative_url }}"{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_button"{% endif %}>{{ include.button_label }}</a>
+    </div>
+    {%- endif %}
+  </div>
+</section>

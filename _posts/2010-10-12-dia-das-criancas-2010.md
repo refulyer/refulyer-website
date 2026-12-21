@@ -1,0 +1,84 @@
+---
+layout: post
+sitemap: false
+title: "Dia das Crianças 2010"
+date: 2010-10-12 18:17:00 +0000
+excerpt: "Veja as fotos do evento Um Dia Feliz Com As Crianças 2010 organizado pelo Núcleo Social e Cultural Refulyer."
+gallery:
+  - /assets/images/blog/ib-p005-0-1-46dba7.jpg
+  - /assets/images/blog/ib-p005-0-10-a21df1.jpg
+  - /assets/images/blog/ib-p005-0-11-48c0e9.jpg
+  - /assets/images/blog/ib-p005-0-12-1569b3.jpg
+  - /assets/images/blog/ib-p005-0-17-0c7a20.jpg
+  - /assets/images/blog/ib-p005-0-2-4a2565.jpg
+  - /assets/images/blog/ib-p005-0-14-7b59d2.jpg
+  - /assets/images/blog/ib-p005-0-15-df35ec.jpg
+  - /assets/images/blog/ib-p005-0-18-189a73.jpg
+  - /assets/images/blog/ib-p005-0-20-312261.jpg
+  - /assets/images/blog/ib-p005-0-21-bff8fb.jpg
+  - /assets/images/blog/ib-p005-0-22-4a7a99.jpg
+  - /assets/images/blog/ib-p005-0-23-b78b3d.jpg
+  - /assets/images/blog/ib-p005-0-25-b34959.jpg
+  - /assets/images/blog/ib-p005-0-27-1fd8ec.jpg
+  - /assets/images/blog/ib-p005-0-28-61e8f0.jpg
+  - /assets/images/blog/ib-p005-0-29-0fe3ae.jpg
+  - /assets/images/blog/ib-p005-0-3-019322.jpg
+  - /assets/images/blog/ib-p005-0-30-b704a7.jpg
+  - /assets/images/blog/ib-p005-0-31-5f7533.jpg
+  - /assets/images/blog/ib-p005-0-32-c9c6de.jpg
+  - /assets/images/blog/ib-p005-0-33-afb275.jpg
+  - /assets/images/blog/ib-p005-0-34-85fc0e.jpg
+  - /assets/images/blog/ib-p005-0-36-e00d44.jpg
+  - /assets/images/blog/ib-p005-0-37-0b14db.jpg
+  - /assets/images/blog/ib-p005-0-39-9590bc.jpg
+  - /assets/images/blog/ib-p005-0-38-0c7d95.jpg
+  - /assets/images/blog/ib-p005-0-4-d5986f.jpg
+  - /assets/images/blog/ib-p005-0-40-a3166c.jpg
+  - /assets/images/blog/ib-p005-0-41-dc8b88.jpg
+  - /assets/images/blog/ib-p005-0-42-5e8119.jpg
+  - /assets/images/blog/ib-p005-0-43-929a4d.jpg
+  - /assets/images/blog/ib-p005-0-44-09bccc.jpg
+  - /assets/images/blog/ib-p005-0-45-69c1de.jpg
+  - /assets/images/blog/ib-p005-0-46-4d00bb.jpg
+  - /assets/images/blog/ib-p005-0-47-0bf02c.jpg
+  - /assets/images/blog/ib-p005-0-48-d88f24.jpg
+  - /assets/images/blog/ib-p005-0-49-49cae0.jpg
+  - /assets/images/blog/ib-p005-0-5-5f1f0f.jpg
+  - /assets/images/blog/ib-p005-0-50-26a071.jpg
+  - /assets/images/blog/ib-p005-0-6-0efbe6.jpg
+  - /assets/images/blog/ib-p005-0-7-6e2c4c.jpg
+  - /assets/images/blog/ib-p005-0-9-b0b7b4.jpg
+  - /assets/images/blog/ib-p012-1-13-12d53b.jpg
+  - /assets/images/blog/ib-p012-1-14-8b1ac9.jpg
+  - /assets/images/blog/ib-p012-1-12-5eb1ab.jpg
+  - /assets/images/blog/ib-p012-1-15-1a80cf.jpg
+  - /assets/images/blog/ib-p012-1-16-f2b925.jpg
+  - /assets/images/blog/ib-p012-1-19-210c1c.jpg
+  - /assets/images/blog/ib-p012-1-2-f6d60b.jpg
+  - /assets/images/blog/ib-p012-1-21-11e53f.jpg
+  - /assets/images/blog/ib-p012-1-22-c45d68.jpg
+  - /assets/images/blog/ib-p012-1-24-6a7f87.jpg
+  - /assets/images/blog/ib-p012-1-25-0a138e.jpg
+  - /assets/images/blog/ib-p012-1-26-c721fe.jpg
+  - /assets/images/blog/ib-p012-1-27-e924cc.jpg
+  - /assets/images/blog/ib-p012-1-28-547b0b.jpg
+  - /assets/images/blog/ib-p012-1-3-562123.jpg
+  - /assets/images/blog/ib-p012-1-30-3dff47.jpg
+  - /assets/images/blog/ib-p012-1-31-07443b.jpg
+  - /assets/images/blog/ib-p012-1-32-7da402.jpg
+  - /assets/images/blog/ib-p012-1-33-e5243d.jpg
+  - /assets/images/blog/ib-p012-1-34-431ed0.jpg
+  - /assets/images/blog/ib-p012-1-35-1b3cb8.jpg
+  - /assets/images/blog/ib-p012-1-36-26aba0.jpg
+  - /assets/images/blog/ib-p012-1-39-7b14ec.jpg
+  - /assets/images/blog/ib-p012-1-40-ea4b94.jpg
+  - /assets/images/blog/ib-p012-1-42-1410d0.jpg
+  - /assets/images/blog/ib-p012-1-43-cf9588.jpg
+  - /assets/images/blog/ib-p012-1-46-58a4ea.jpg
+  - /assets/images/blog/ib-p012-1-47-7db480.jpg
+  - /assets/images/blog/ib-p012-1-48-fc8a4b.jpg
+  - /assets/images/blog/ib-p012-1-50-d69e0a.jpg
+  - /assets/images/blog/ib-p012-1-8-c0656c.jpg
+---
+
+Veja as fotos do evento **Um Dia Feliz Com As Crianças 2010** organizado pelo Núcleo Social e Cultural Refulyer.

@@ -1,0 +1,9 @@
+- value: 900+
+  label: famílias atendidas
+  i18n: stats.families
+- value: 20+
+  label: anos de história
+  i18n: stats.years
+- value: 100%
+  label: gratuito
+  i18n: stats.free

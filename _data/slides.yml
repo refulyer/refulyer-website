@@ -1,0 +1,20 @@
+# Home hero slider, in display order. Files are 5:4 crops made by
+# tools/crop_photos.sh from the originals in _photos/.
+- image: /assets/images/slides/01-passeio-grupo.jpg
+  alt: Alunos e coordenadores com a camiseta do Refulyer em um passeio
+- image: /assets/images/slides/02-capoeira-cumbes.jpg
+  alt: Turma de capoeira com certificados no Encontro dos Cumbés
+- image: /assets/images/slides/03-ballet.jpg
+  alt: Alunas de ballet e a professora posando em frente ao Mural das Artes
+- image: /assets/images/slides/04-muay-thai.jpg
+  alt: Dois alunos treinando muay thai, observados por um instrutor
+- image: /assets/images/slides/05-consciencia-negra-certificados.jpg
+  alt: Alunos recebendo certificados no 1º Encontro Cultural da Consciência Negra
+- image: /assets/images/slides/06-festa-colagem.jpg
+  alt: Crianças na festa da comunidade, com brinquedo inflável e a fachada da sede
+- image: /assets/images/slides/07-mural-das-artes.jpg
+  alt: Mural das Artes com desenhos feitos pelos alunos
+- image: /assets/images/slides/08-sonic.jpg
+  alt: Personagem Sonic ao lado do escorregador inflável na festa das crianças
+- image: /assets/images/slides/09-trofeu-consciencia-negra.jpg
+  alt: Troféu do 1º Encontro Cultural da Consciência Negra, 21 de novembro de 2025

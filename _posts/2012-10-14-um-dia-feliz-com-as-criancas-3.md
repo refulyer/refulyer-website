@@ -1,0 +1,96 @@
+---
+layout: post
+sitemap: false
+title: "Um Dia Feliz com as crianças 3"
+date: 2012-10-14 16:58:00 +0000
+excerpt: "Veja as fotos do evento Um Dia Feliz Com As Crianças 3 realizado pelo Núcleo Social e Cultural Refulyer no dia 14 de Outubro de 2012."
+gallery:
+  - /assets/images/blog/semtc3adtulo-1-fa9036.jpg
+  - /assets/images/blog/dscf3659-964ee5.jpg
+  - /assets/images/blog/dscf3663-e63617.jpg
+  - /assets/images/blog/dscf3664-9dfd02.jpg
+  - /assets/images/blog/dscf3665-fd8bb9.jpg
+  - /assets/images/blog/dscf3667-e88410.jpg
+  - /assets/images/blog/dscf3668-ec7447.jpg
+  - /assets/images/blog/dscf3669-ba9cb0.jpg
+  - /assets/images/blog/dscf3670-a199d8.jpg
+  - /assets/images/blog/dscf3671-5b20c5.jpg
+  - /assets/images/blog/dscf3673-e67fe5.jpg
+  - /assets/images/blog/dscf3674-14bba1.jpg
+  - /assets/images/blog/dscf3675-9eb0ed.jpg
+  - /assets/images/blog/dscf3678-43d593.jpg
+  - /assets/images/blog/dscf3680-e70c2c.jpg
+  - /assets/images/blog/dscf3681-bb0e72.jpg
+  - /assets/images/blog/dscf3682-164c5f.jpg
+  - /assets/images/blog/dscf3683-90bfd9.jpg
+  - /assets/images/blog/dscf3685-635d03.jpg
+  - /assets/images/blog/dscf3686-e5baf1.jpg
+  - /assets/images/blog/dscf3687-c915a3.jpg
+  - /assets/images/blog/dscf3690-a5001b.jpg
+  - /assets/images/blog/dscf3729-7890d7.jpg
+  - /assets/images/blog/dscf3697-4587e8.jpg
+  - /assets/images/blog/dscf3698-58e8f0.jpg
+  - /assets/images/blog/dscf3699-9a8527.jpg
+  - /assets/images/blog/dscf3703-0b13b8.jpg
+  - /assets/images/blog/dscf3706-b963e8.jpg
+  - /assets/images/blog/dscf3707-f9f175.jpg
+  - /assets/images/blog/dscf3708-f77f05.jpg
+  - /assets/images/blog/dscf3710-e66cb3.jpg
+  - /assets/images/blog/dscf3711-5ff088.jpg
+  - /assets/images/blog/dscf3712-6e635b.jpg
+  - /assets/images/blog/dscf3717-0045a5.jpg
+  - /assets/images/blog/dscf3718-a00b42.jpg
+  - /assets/images/blog/dscf3719-556422.jpg
+  - /assets/images/blog/dscf3720-a86765.jpg
+  - /assets/images/blog/dscf3721-d76eea.jpg
+  - /assets/images/blog/dscf3722-719bb4.jpg
+  - /assets/images/blog/dscf3723-611d5c.jpg
+  - /assets/images/blog/dscf3724-325725.jpg
+  - /assets/images/blog/dscf3725-33ad75.jpg
+  - /assets/images/blog/dscf3732-801e7c.jpg
+  - /assets/images/blog/dscf3735-7532fa.jpg
+  - /assets/images/blog/dscf3736-089f52.jpg
+  - /assets/images/blog/dscf3743-9db590.jpg
+  - /assets/images/blog/dscf3744-8f5e59.jpg
+  - /assets/images/blog/dscf3748-2bae33.jpg
+  - /assets/images/blog/dscf3751-f27d1b.jpg
+  - /assets/images/blog/dscf3757-cabe11.jpg
+  - /assets/images/blog/dscf3758-404df1.jpg
+  - /assets/images/blog/dscf3759-b87bc7.jpg
+  - /assets/images/blog/dscf3760-a80019.jpg
+  - /assets/images/blog/dscf3761-62ba00.jpg
+  - /assets/images/blog/dscf3765-5d5763.jpg
+  - /assets/images/blog/dscf3769-2f382a.jpg
+  - /assets/images/blog/dscf3772-b7b444.jpg
+  - /assets/images/blog/dscf3774-7481e3.jpg
+  - /assets/images/blog/dscf3776-f0e2e3.jpg
+  - /assets/images/blog/dscf3780-a99729.jpg
+  - /assets/images/blog/dscf3781-3d373b.jpg
+  - /assets/images/blog/dscf3782-85db3b.jpg
+  - /assets/images/blog/dscf3784-b3fde5.jpg
+  - /assets/images/blog/dscf3785-2ffe7a.jpg
+  - /assets/images/blog/dscf3788-18cba3.jpg
+  - /assets/images/blog/dscf3789-cc7702.jpg
+  - /assets/images/blog/dscf3792-c8c289.jpg
+  - /assets/images/blog/dscf3793-61e52f.jpg
+  - /assets/images/blog/dscf3797-2b17c9.jpg
+  - /assets/images/blog/dscf3798-2e3a0b.jpg
+  - /assets/images/blog/dscf3799-fd7dea.jpg
+  - /assets/images/blog/dscf3800-a5d7c9.jpg
+  - /assets/images/blog/dscf3801-3d079a.jpg
+  - /assets/images/blog/dscf3803-15af3d.jpg
+  - /assets/images/blog/dscf3804-5ede75.jpg
+  - /assets/images/blog/dscf3805-adce17.jpg
+  - /assets/images/blog/dscf3810-5de058.jpg
+  - /assets/images/blog/dscf3812-262dbb.jpg
+  - /assets/images/blog/dscf3818-ab778d.jpg
+  - /assets/images/blog/dscf3819-e0ccfd.jpg
+  - /assets/images/blog/dscf3825-9f1091.jpg
+  - /assets/images/blog/dscf3829-bb3eb0.jpg
+  - /assets/images/blog/dscf3834-dc01f3.jpg
+  - /assets/images/blog/dscf3835-85b912.jpg
+  - /assets/images/blog/dscf3836-f42527.jpg
+  - /assets/images/blog/dscf3837-355235.jpg
+---
+
+Veja as fotos do evento Um Dia Feliz Com As Crianças 3 realizado pelo Núcleo Social e Cultural Refulyer no dia 14 de Outubro de 2012.

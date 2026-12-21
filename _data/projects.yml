@@ -1,0 +1,15 @@
+- title: Capoeira
+  image: /assets/images/project-capoeira.jpg
+  i18n: projects_list.capoeira
+
+- title: Muay Thai
+  image: /assets/images/project-muay-thai.jpg
+  i18n: projects_list.muay_thai
+
+- title: Ballet
+  image: /assets/images/project-ballet.jpg
+  i18n: projects_list.ballet
+
+- title: Desenho
+  image: /assets/images/project-drawing.jpg
+  i18n: projects_list.drawing

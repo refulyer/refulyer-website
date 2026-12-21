@@ -1,0 +1,36 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+{% if page.noindex %}<meta name="robots" content="noindex, noimageindex, noarchive">{% endif %}
+
+{%- comment -%}
+  "Página - Site" for the tab and for link previews (og:/twitter:title); the
+  home is the site name alone. jekyll-seo-tag 2.9 has no separator setting, so
+  its title tags are rewritten here.
+{%- endcomment -%}
+{%- if page.url == "/" or page.title == nil %}
+{%- assign full_title = site.title %}
+{%- else %}
+{%- assign full_title = page.title | append: " - " | append: site.title %}
+{%- endif %}
+<title>{{ full_title }}</title>
+{%- capture seo_tags %}{% seo title=false %}{% endcapture %}
+{%- if page.title %}
+{%- assign seo_title = page.title | strip_html | escape %}
+{%- assign seo_full = full_title | strip_html | escape %}
+{%- assign og_from = 'property="og:title" content="' | append: seo_title | append: '"' %}
+{%- assign og_to = 'property="og:title" content="' | append: seo_full | append: '"' %}
+{%- assign tw_from = 'name="twitter:title" content="' | append: seo_title | append: '"' %}
+{%- assign tw_to = 'name="twitter:title" content="' | append: seo_full | append: '"' %}
+{%- assign seo_tags = seo_tags | replace: og_from, og_to | replace: tw_from, tw_to %}
+{%- endif %}
+{{ seo_tags }}
+
+<link rel="icon" href="{{ site.attachments_url }}/icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{{ site.attachments_url }}/icons/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

@@ -1,0 +1,22 @@
+<section class="section{% if include.variant == 'alt' %} section--alt{% endif %}">
+  <div class="container{% if include.image %} split{% endif %} reveal">
+    <div>
+      {%- if include.label %}<span class="section__label"{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_label"{% endif %}>{{ include.label }}</span>{% endif %}
+      <h2{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_title"{% endif %}>{{ include.title }}</h2>
+      <div class="measure muted"{% if include.i18n_prefix %} data-i18n-html="{{ include.i18n_prefix }}_text"{% endif %}>{{ include.text | markdownify }}</div>
+      {%- if include.button_label %}
+      <div class="button-group stack-top">
+        <a class="button button--secondary" href="{{ include.button_url | relative_url }}"{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_button"{% endif %}>{{ include.button_label }}</a>
+      </div>
+      {%- endif %}
+    </div>
+
+    {%- if include.image %}
+    <ref-image
+      src="{{ include.image | replace_first: '/assets/', '/' | prepend: site.attachments_url }}"
+      alt="{{ include.image_alt }}"
+      ratio="{{ include.ratio | default: '4/3' }}"
+      {% if include.caption %}caption="{{ include.caption }}"{% endif %}></ref-image>
+    {%- endif %}
+  </div>
+</section>

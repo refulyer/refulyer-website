@@ -1,0 +1,9 @@
+{%- if include.photos and include.photos.size > 0 %}
+<photo-gallery class="photo-gallery">
+  {%- for photo in include.photos %}
+  <a href="{{ photo | replace_first: '/assets/images/blog/', site.blog_photos_url }}" data-full="{{ photo | replace_first: '/assets/images/blog/', site.blog_photos_url }}">
+    <img src="{{ photo | replace_first: '/assets/images/blog/', site.blog_photos_url }}" alt="{{ include.alt }}" loading="lazy" decoding="async">
+  </a>
+  {%- endfor %}
+</photo-gallery>
+{%- endif %}

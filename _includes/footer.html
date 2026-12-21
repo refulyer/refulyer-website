@@ -1,0 +1,45 @@
+{%- assign org = site.organization %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__columns">
+      <div>
+        <h2>{{ site.short_name }}</h2>
+        <p class="site-footer__about" data-i18n="footer.about">
+          Associação sem fins lucrativos que oferece cultura, educação e formação
+          profissional gratuitas em {{ org.city }}/{{ org.state }} desde {{ site.founded }}.
+        </p>
+      </div>
+
+      <div>
+        <h2 data-i18n="footer.nav_heading">Navegação</h2>
+        <ul>
+          {%- for item in site.data.navigation %}
+          <li><a href="{{ item.url | relative_url }}"{% if item.i18n %} data-i18n="{{ item.i18n }}"{% endif %}>{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <h2 data-i18n="footer.contact_heading">Contato</h2>
+        <ul>
+          <li>{{ org.street }}, {{ org.district }}, {{ org.city }}/{{ org.state }}</li>
+          <li><a href="tel:{{ org.phone_e164 }}">{{ org.phone }}</a></li>
+          <li><a href="mailto:{{ org.email }}">{{ org.email }}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 data-i18n="footer.social_heading">Redes</h2>
+        <ul>
+          <li><a href="{{ org.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="{{ org.facebook }}" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>CNPJ {{ org.cnpj }}</span>
+      <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
+    </div>
+  </div>
+</footer>

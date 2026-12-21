@@ -1,0 +1,12 @@
+<section class="section section--compact section--alt">
+  <div class="container">
+    <ul class="stats">
+      {%- for stat in site.data.stats %}
+      <li>
+        <span class="stats__value">{{ stat.value }}</span>
+        <span class="stats__label"{% if stat.i18n %} data-i18n="{{ stat.i18n }}"{% endif %}>{{ stat.label }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

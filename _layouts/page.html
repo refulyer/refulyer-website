@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% include hero.html %}
+
+{% if page.wrap %}
+<section class="section section--compact">
+  <div class="container {% if page.narrow %}container--narrow{% endif %} prose">
+    {{ content }}
+  </div>
+</section>
+{% else %}
+{{ content }}
+{% endif %}
+
+{% unless page.cta == false %}
+{% include cta.html %}
+{% endunless %}

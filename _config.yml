@@ -1,0 +1,81 @@
+title: Núcleo Social e Cultural Refulyer
+short_name: Refulyer
+tagline: Cultura, educação e formação profissional gratuitas em Guapimirim (RJ).
+description: >-
+  ONG em atividade em Guapimirim desde setembro de 2002, atendendo mais de 900
+  famílias de vários bairros com cursos e atividades gratuitas.
+
+about: >-
+  O Núcleo Social e Cultural Refulyer é uma ONG em atividade em Guapimirim desde
+  setembro de 2002 e que hoje atende a mais de 900 famílias de vários bairros de
+  Guapimirim com cursos e atividades gratuitas.
+lang: pt-BR
+url: "https://refulyer.com.br"
+baseurl: ""
+# All site images, icons, and blog photos live in Cloud Storage, not in git.
+attachments_url: "https://storage.googleapis.com/refulyer-website-attachments"
+blog_photos_url: "https://storage.googleapis.com/refulyer-website-attachments/images/blog/"
+permalink: /blog/:year/:title/
+
+founded: 2002
+
+organization:
+  legal_name: Núcleo Social e Cultural Refulyer
+  cnpj: 11.369.050/0001-67
+  legal_nature: Associação privada sem fins lucrativos
+  main_activity: Atividades de organizações associativas ligadas à cultura e à arte
+  street: Rua Afonso Pena, 300
+  district: Parque Santa Eugênia
+  city: Guapimirim
+  state: RJ
+  phone: (21) 99718-5197
+  phone_e164: "+5521997185197"
+  email: refulyerong@gmail.com
+  bank: Cora
+  bank_branch: "0001"
+  bank_account: 5139289-5
+  hours: Segunda a sexta, das 9h às 17h
+  instagram: https://www.instagram.com/refulyerong/
+  facebook: https://www.facebook.com/refulyer/
+
+
+months:
+  - janeiro
+  - fevereiro
+  - março
+  - abril
+  - maio
+  - junho
+  - julho
+  - agosto
+  - setembro
+  - outubro
+  - novembro
+  - dezembro
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .envrc
+  - .envrc.example
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      noindex: true

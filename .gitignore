@@ -1,0 +1,18 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+.envrc
+.envrc.local
+.DS_Store
+
+# Media and attachments are served from Cloud Storage, not git (see README).
+assets/images/*.jpg
+assets/images/*.jpeg
+assets/images/*.png
+assets/images/*.webp
+assets/images/slides/
+assets/images/blog/
+assets/icons/
+_photos/

@@ -1,0 +1,35 @@
+projects:
+  - question: Os cursos são realmente gratuitos?
+    i18n_q: faq.q1
+    i18n_a: faq.a1
+    answer: >-
+      Sim. Nenhuma atividade tem mensalidade ou taxa de inscrição. Quando há
+      material específico, buscamos doação ou parceria.
+
+  - question: Preciso morar em Guapimirim?
+    i18n_q: faq.q2
+    i18n_a: faq.a2
+    answer: >-
+      Damos prioridade a moradores de Guapimirim, especialmente do entorno da
+      sede, mas ninguém é recusado por causa do endereço.
+
+  - question: Qual a idade mínima?
+    i18n_q: faq.q3
+    i18n_a: faq.a3
+    answer: >-
+      Depende da atividade. Confirme a faixa etária de cada turma falando com a
+      secretaria na sede ou pelo WhatsApp.
+
+  - question: Emitem certificado?
+    i18n_q: faq.q4
+    i18n_a: faq.a4
+    answer: >-
+      Depende da atividade e do módulo. Na dúvida, confirme na secretaria no
+      momento da inscrição.
+
+  - question: Posso dar uma oficina?
+    i18n_q: faq.q5
+    i18n_a: faq.a5
+    answer: >-
+      Pode, sim. Fale com a coordenação pela página de contato contando o que
+      você faz e a disponibilidade de horário.

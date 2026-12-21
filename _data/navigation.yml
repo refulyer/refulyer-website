@@ -1,0 +1,18 @@
+- label: Início
+  url: /
+  i18n: nav.home
+- label: Quem somos
+  url: /sobre/
+  i18n: nav.about
+- label: Projetos
+  url: /projetos/
+  i18n: nav.projects
+- label: Como ajudar
+  url: /como-ajudar/
+  i18n: nav.support
+- label: Blog
+  url: /blog/
+  i18n: nav.blog
+- label: Contato
+  url: /contato/
+  i18n: nav.contact

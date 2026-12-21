@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  {% include head.html %}
+</head>
+
+<body{% if page.i18n_title %} data-i18n-title="{{ page.i18n_title }}"{% endif %}>
+  <a class="skip-link" href="#content" data-i18n="skip_link">Pular para o conteúdo</a>
+
+  {% include header.html %}
+
+  <main id="content">
+    {{ content }}
+  </main>
+
+  {% include social.html %}
+
+  {% include footer.html %}
+
+  <script type="module" src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

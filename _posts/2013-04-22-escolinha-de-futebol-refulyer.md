@@ -1,0 +1,95 @@
+---
+layout: post
+sitemap: false
+title: "Escolinha de Futebol Refulyer"
+date: 2013-04-22 13:01:00 +0000
+excerpt: "Veja as fotos do Núcleo de Futebol no bairro Orindi Km 11 da Escolinha de Esportes do Núcleo Social e Cultural Refulyer."
+gallery:
+  - /assets/images/blog/dsc-0231-251820.jpg
+  - /assets/images/blog/dsc-0226-10cc0d.jpg
+  - /assets/images/blog/dsc-0227-ba61f1.jpg
+  - /assets/images/blog/dsc-0228-c95152.jpg
+  - /assets/images/blog/dsc-0229-68d8b1.jpg
+  - /assets/images/blog/dsc-0230-68e398.jpg
+  - /assets/images/blog/dsc-0232-7e9696.jpg
+  - /assets/images/blog/dsc-0233-4d8622.jpg
+  - /assets/images/blog/dsc-0236-d8f71b.jpg
+  - /assets/images/blog/dsc-0237-b558b6.jpg
+  - /assets/images/blog/dsc-0239-968b81.jpg
+  - /assets/images/blog/dsc-0240-94283b.jpg
+  - /assets/images/blog/dsc-0241-8226b8.jpg
+  - /assets/images/blog/dsc-0242-2e16dd.jpg
+  - /assets/images/blog/dsc-0243-a15819.jpg
+  - /assets/images/blog/dsc-0244-072ae2.jpg
+  - /assets/images/blog/dsc-0245-3ced2a.jpg
+  - /assets/images/blog/dsc-0246-e66807.jpg
+  - /assets/images/blog/dsc-0247-4e839d.jpg
+  - /assets/images/blog/dsc-0248-8b8c6a.jpg
+  - /assets/images/blog/dsc-0249-c43e17.jpg
+  - /assets/images/blog/dsc-0250-88cd9e.jpg
+  - /assets/images/blog/dsc-0251-c51486.jpg
+  - /assets/images/blog/dsc-0252-151e50.jpg
+  - /assets/images/blog/dsc-0253-adf690.jpg
+  - /assets/images/blog/dsc-0259-3eb121.jpg
+  - /assets/images/blog/dsc-0260-ae4a31.jpg
+  - /assets/images/blog/dsc-0274-1ec9b5.jpg
+  - /assets/images/blog/dsc-0275-c57fbf.jpg
+  - /assets/images/blog/dsc-0276-aaefda.jpg
+  - /assets/images/blog/dsc-0277-829b02.jpg
+  - /assets/images/blog/dsc-0278-dfa176.jpg
+  - /assets/images/blog/dsc-0279-826bfe.jpg
+  - /assets/images/blog/dsc-0280-2d0f8b.jpg
+  - /assets/images/blog/dsc-0281-8aeb89.jpg
+  - /assets/images/blog/dsc-0282-cf6980.jpg
+  - /assets/images/blog/dsc-0283-7f0911.jpg
+  - /assets/images/blog/dsc-0284-3d498e.jpg
+  - /assets/images/blog/dsc-0286-da6233.jpg
+  - /assets/images/blog/dsc-0287-cdc593.jpg
+  - /assets/images/blog/dsc-0288-bb5077.jpg
+  - /assets/images/blog/dsc-0289-41c69a.jpg
+  - /assets/images/blog/dsc-0290-cfdb02.jpg
+  - /assets/images/blog/dsc-0291-38e228.jpg
+  - /assets/images/blog/dsc-0292-25fff4.jpg
+  - /assets/images/blog/dsc-0293-0250ab.jpg
+  - /assets/images/blog/dsc-0294-30d064.jpg
+  - /assets/images/blog/dsc-0295-6a1f55.jpg
+  - /assets/images/blog/dsc-0296-45515a.jpg
+  - /assets/images/blog/dsc-0297-45ef45.jpg
+  - /assets/images/blog/dsc-0298-d1bf90.jpg
+  - /assets/images/blog/dsc-0299-e17ab7.jpg
+  - /assets/images/blog/dsc-0300-86129d.jpg
+  - /assets/images/blog/dsc-0301-830299.jpg
+  - /assets/images/blog/dsc-0302-c67341.jpg
+  - /assets/images/blog/dsc-0303-7bfa0c.jpg
+  - /assets/images/blog/dsc-0305-591688.jpg
+  - /assets/images/blog/dsc-0306-293254.jpg
+  - /assets/images/blog/dsc-0307-ef0963.jpg
+  - /assets/images/blog/dsc-0308-d5bbe3.jpg
+  - /assets/images/blog/dsc-0309-57a7b3.jpg
+  - /assets/images/blog/dsc-0310-5be0f4.jpg
+  - /assets/images/blog/dsc-0311-ac49c8.jpg
+  - /assets/images/blog/dsc-0312-ad4311.jpg
+  - /assets/images/blog/dsc-0313-9c922e.jpg
+  - /assets/images/blog/dsc-0314-5ab5a7.jpg
+  - /assets/images/blog/dsc-0315-2535b0.jpg
+  - /assets/images/blog/dsc-0317-ebbdd1.jpg
+  - /assets/images/blog/dsc-0318-e8cf09.jpg
+  - /assets/images/blog/dsc-0319-14014c.jpg
+  - /assets/images/blog/dsc-0320-7ffdac.jpg
+  - /assets/images/blog/dsc-0321-28b093.jpg
+  - /assets/images/blog/dsc-0322-6b261f.jpg
+  - /assets/images/blog/dsc-0323-44b9f5.jpg
+  - /assets/images/blog/dsc-0324-73f068.jpg
+  - /assets/images/blog/dsc-0325-f7c9a6.jpg
+  - /assets/images/blog/dsc-0326-66d776.jpg
+  - /assets/images/blog/dsc-0327-51fdf5.jpg
+  - /assets/images/blog/dsc-0328-e00bd1.jpg
+  - /assets/images/blog/dsc-0331-1d6236.jpg
+  - /assets/images/blog/dsc-0332-14a70d.jpg
+  - /assets/images/blog/dsc-0333-4ccd8a.jpg
+  - /assets/images/blog/dsc-0334-7226fa.jpg
+  - /assets/images/blog/dsc-0335-54ad34.jpg
+  - /assets/images/blog/dsc-0336-7a163d.jpg
+---
+
+Veja as fotos do Núcleo de Futebol no bairro Orindi Km 11 da Escolinha de Esportes do Núcleo Social e Cultural Refulyer.

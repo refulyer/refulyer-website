@@ -1,0 +1,30 @@
+{%- assign posts = site.posts | slice: 0, 6 %}
+{%- if posts.size > 0 %}
+<section class="section{% if include.variant == 'alt' %} section--alt{% endif %}">
+  <div class="container">
+    <div class="reveal">
+      {%- if include.label %}<span class="section__label"{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_label"{% endif %}>{{ include.label }}</span>{% endif %}
+      <h2{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_title"{% endif %}>{{ include.title }}</h2>
+      {%- if include.intro %}<div class="section__intro">{{ include.intro | markdownify }}</div>{% endif %}
+    </div>
+
+    <div class="news-preview__list stack-top reveal">
+      {%- for post in posts %}
+      <a class="post-card" href="{{ post.url | relative_url }}">
+        {%- if post.gallery %}
+        <img class="post-card__image" src="{{ post.gallery[0] | replace_first: '/assets/images/blog/', site.blog_photos_url }}" alt="" loading="lazy" decoding="async">
+        {%- endif %}
+        <div class="post-card__body">
+          <time class="post-card__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+          <h3>{{ post.title }}</h3>
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+
+    <div class="button-group stack-top">
+      <a class="button button--primary" href="{{ '/blog/' | relative_url }}"{% if include.i18n_prefix %} data-i18n="{{ include.i18n_prefix }}_button"{% endif %}>Ver o blog completo</a>
+    </div>
+  </div>
+</section>
+{%- endif %}

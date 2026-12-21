@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<article class="section section--compact">
+  <div class="container container--narrow">
+    <p class="post__meta">
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date %}</time>
+    </p>
+    <h1>{{ page.title }}</h1>
+  </div>
+
+  {%- assign body = content | strip %}
+  {%- if body != "" %}
+  <div class="container container--narrow prose stack-top">
+    {{ content }}
+  </div>
+  {%- endif %}
+
+  {%- if page.gallery %}
+  <div class="container stack-top">
+    <h2 class="visually-hidden" data-i18n="blog.photos_heading">Fotos</h2>
+    {% include gallery-photos.html photos=page.gallery alt=page.title %}
+  </div>
+  {%- endif %}
+
+  <div class="container container--narrow stack-top">
+    <a class="button button--secondary" href="{{ '/blog/' | relative_url }}" data-i18n="blog.all_posts">Ver todos os posts</a>
+  </div>
+</article>
