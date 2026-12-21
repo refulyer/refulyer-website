@@ -67,3 +67,13 @@ _site/                  o site gerado (não edite, o Jekyll recria)
 
 Todo push na branch `main` vai para o ar pelo GitHub Actions
 ([pages.yml](.github/workflows/pages.yml)).
+
+## Licença
+
+O código é de [Felipe Lima (@flplima)](https://github.com/flplima) e usa a
+[licença MIT](LICENSE): você pode usar, mudar e compartilhar, desde que mantenha o
+aviso de copyright.
+
+**A licença não vale para o conteúdo da ONG:** fotos, logo, textos das páginas e posts
+do blog. Eles pertencem ao Núcleo Social e Cultural Refulyer e só podem ser reutilizados
+com autorização.
