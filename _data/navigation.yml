@@ -6,6 +6,9 @@
 - label: Quem somos
   url: /sobre/
   i18n: nav.about
+- label: Equipe
+  url: /equipe/
+  i18n: nav.team
 - label: Projetos
   url: /projetos/
   i18n: nav.projects

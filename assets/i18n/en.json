@@ -5,6 +5,7 @@
     "aria_label": "Primary navigation",
     "home": "Home",
     "about": "About",
+    "team": "Team",
     "projects": "Projects",
     "support": "How to help",
     "blog": "Blog",
@@ -12,6 +13,7 @@
   },
   "titles": {
     "home": "Núcleo Social e Cultural Refulyer",
+    "team": "Team - Núcleo Social e Cultural Refulyer",
     "about": "About - Núcleo Social e Cultural Refulyer",
     "projects": "Projects - Núcleo Social e Cultural Refulyer",
     "support": "How to help - Núcleo Social e Cultural Refulyer",
@@ -62,6 +64,26 @@
     "values_list": "<li>Free access with no selection barriers</li><li>Respect for community knowledge</li><li>Transparency in the use of resources</li><li>Voluntary and networked work</li>",
     "cta_title": "Your time counts too",
     "cta_text": "Teachers, workshop leaders, office support, and campaign volunteers: there is always room for people who want to contribute."
+  },
+  "team": {
+    "label": "Team",
+    "heading": "The people who make Refulyer happen",
+    "lead": "The board, the fiscal council, and the volunteers of Núcleo Social e Cultural Refulyer. Nobody on the board or the council is paid.",
+    "board_title": "Board of directors",
+    "board_intro": "Approved by the general assembly on March 3, 2023.",
+    "council_title": "Fiscal council",
+    "volunteers_title": "Volunteers and collaborators",
+    "roles": {
+      "president": "Founder and president",
+      "vice_president": "Vice president",
+      "treasurer": "Treasurer",
+      "secretary": "Secretary",
+      "second_secretary": "Second secretary",
+      "social_director": "Social director",
+      "council_member": "Member",
+      "council_alternate": "Alternate member",
+      "technology": "Technology, website, and programming course"
+    }
   },
   "projects_page": {
     "label": "Projects",

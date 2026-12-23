@@ -1,0 +1,14 @@
+{%- comment -%}
+  Cartões de um grupo de _data/team.yml. Exemplo: include team.html group="board".
+  O cargo só aparece se a pessoa tiver role.
+{%- endcomment -%}
+<div class="grid grid--cards stack-top reveal">
+  {%- for person in site.data.team[include.group] %}
+  <div class="card">
+    <h3>{{ person.name }}</h3>
+    {%- if person.role %}
+    <p{% if person.i18n %} data-i18n="{{ person.i18n }}"{% endif %}>{{ person.role }}</p>
+    {%- endif %}
+  </div>
+  {%- endfor %}
+</div>

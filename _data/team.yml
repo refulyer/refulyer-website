@@ -1,0 +1,45 @@
+# Pessoas mostradas em /equipe/, em grupos.
+# Diretoria e conselho vêm da ata da assembleia de 3 de março de 2023. Mudou a
+# diretoria? Use os nomes da ata nova. Só o nome, um sobrenome e o cargo: nunca publique CPF.
+# Campos opcionais: role (cargo) e i18n (a chave do cargo em assets/i18n/en.json).
+board:
+  - name: Fátima Santos
+    role: Fundadora e presidente
+    i18n: team.roles.president
+  - name: Lilian Silva
+    role: Vice-presidente
+    i18n: team.roles.vice_president
+  - name: Michelle Prudente
+    role: Tesoureira
+    i18n: team.roles.treasurer
+  - name: Marciela Prudente
+    role: Secretária
+    i18n: team.roles.secretary
+  - name: Luiz Marques
+    role: 2º secretário
+    i18n: team.roles.second_secretary
+  - name: Carla Lopes
+    role: Diretora social
+    i18n: team.roles.social_director
+
+council:
+  - name: Carmozina Santos
+    role: Titular
+    i18n: team.roles.council_member
+  - name: Anderson Alves (Decinho)
+    role: Titular
+    i18n: team.roles.council_member
+  - name: Thomas Conceição
+    role: Suplente
+    i18n: team.roles.council_alternate
+  - name: Eliane Lopes
+    role: Suplente
+    i18n: team.roles.council_alternate
+
+volunteers:
+  - name: Felipe Lima
+    role: Tecnologia, site e curso de programação
+    i18n: team.roles.technology
+  - name: Rafael Rodrigues
+  - name: Júnior Afonso
+  - name: Nil

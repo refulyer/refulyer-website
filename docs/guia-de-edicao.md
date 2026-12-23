@@ -9,6 +9,7 @@ ligado e confira o resultado no navegador.
 |---|---|
 | Início | `index.md` |
 | `/sobre/` | `about.md` |
+| `/equipe/` | `team.md` |
 | `/projetos/` | `projects.md` |
 | `/como-ajudar/` | `support.md` |
 | `/blog/` | `blog.md` |
@@ -37,6 +38,11 @@ git grep "99718"
 ## Mudar o menu
 
 Edite `_data/navigation.yml`. O `url` precisa ser igual ao `permalink` da página.
+
+## Mudar a equipe
+
+Edite `_data/team.yml`. A diretoria e o conselho seguem a última ata. Publique só o
+nome e o cargo, com autorização da pessoa, e nunca o CPF.
 
 ## Mudar uma atividade
 
