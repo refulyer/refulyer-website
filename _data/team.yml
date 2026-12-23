@@ -1,4 +1,4 @@
-# Pessoas mostradas em /equipe/, em grupos.
+# Pessoas mostradas no fim de /sobre/, em grupos.
 # Diretoria e conselho vêm da ata da assembleia de 3 de março de 2023. Mudou a
 # diretoria? Use os nomes da ata nova. Só o nome, um sobrenome e o cargo: nunca publique CPF.
 # Campos opcionais: role (cargo) e i18n (a chave do cargo em assets/i18n/en.json).

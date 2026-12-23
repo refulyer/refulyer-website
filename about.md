@@ -48,3 +48,26 @@ cta_text: >-
 </div>
 </section>
 
+<section class="section section--compact section--alt" id="equipe">
+<div class="container reveal">
+<h2 data-i18n="team.title">Equipe</h2>
+<div class="grid">
+
+<div>
+<h3 data-i18n="team.board_title">Diretoria</h3>
+{% include team.html group="board" %}
+</div>
+
+<div>
+<h3 data-i18n="team.council_title">Conselho fiscal</h3>
+{% include team.html group="council" %}
+</div>
+
+<div>
+<h3 data-i18n="team.volunteers_title">Voluntários e colaboradores</h3>
+{% include team.html group="volunteers" %}
+</div>
+
+</div>
+</div>
+</section>

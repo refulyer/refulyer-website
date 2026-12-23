@@ -99,6 +99,14 @@
 .card h3 { margin-bottom: var(--space-3); }
 .card > :last-child { margin-bottom: 0; }
 
+/* O link /sobre/#equipe para antes do título, que ficaria atrás do cabeçalho fixo. */
+#equipe { scroll-margin-top: var(--space-8); }
+
+/* Lista simples de nomes, com o cargo embaixo em letra menor (_includes/team.html). */
+.name-list { list-style: none; padding: 0; margin: 0; }
+.name-list li { margin-bottom: var(--space-3); line-height: 1.4; }
+.name-list span { display: block; font-size: var(--text-sm); color: var(--color-ink-soft); }
+
 .measure { max-width: var(--measure); }
 .muted { color: var(--color-ink-soft); }
 .stack-top { margin-top: var(--space-6); }
